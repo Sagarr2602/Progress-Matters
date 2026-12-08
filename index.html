@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Progress Matters</title>
+<meta name="description" content="Progress Matters: your journey, your routine, your progress. An independent men's grooming companion concept.">
+<meta name="theme-color" content="#265289">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23265289'/%3E%3Cpath d='M32 36c-4-3-10-3-14 0-3 2-6 2-7-1 0 4 3 8 8 8 4 0 8-2 13-2s9 2 13 2c5 0 8-4 8-8-1 3-4 3-7 1-4-3-10-3-14 0z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Palette: #265289 blue, #E33B3B red, #000000 black, #FFFFFF white (+ tints of those) */
+  --blue:#265289; --red:#E33B3B; --ink:#000000; --white:#FFFFFF;
+  --off:color-mix(in srgb,#265289 4%,#fff); --beige:#FFFFFF; --sand:color-mix(in srgb,#265289 12%,#fff);
+  --orange:#E33B3B; --orange-d:#265289;
+  --grey:color-mix(in srgb,#000 58%,#fff); --line:color-mix(in srgb,#265289 20%,#fff); --danger:#E33B3B;
+  --serif:'Fraunces',Georgia,serif; --sans:'DM Sans',system-ui,-apple-system,Segoe UI,sans-serif;
+  --r:18px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--beige);color:var(--ink);line-height:1.5;min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr .about{font-weight:700;font-size:.92rem;text-decoration:none;padding:8px 2px;border-bottom:2px solid transparent}
+.hdr .about:hover{border-color:var(--orange)}
+.hdr .brand{font-family:var(--serif);font-weight:800;letter-spacing:.14em;font-size:.78rem;text-transform:uppercase;text-decoration:none;position:absolute;left:50%;transform:translateX(-50%)}
+.hr{display:flex;align-items:center;gap:10px}
+.mbtn{height:44px;min-width:44px;padding:0 12px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:7px;background:var(--white);color:var(--blue);border:1.5px solid var(--blue);text-decoration:none;font-weight:700;font-size:.85rem;transition:.2s}
+.mbtn svg{width:34px;height:17px}
+.mbtn:hover,.mbtn.cur{background:var(--blue);color:var(--white)}
+.burger{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--blue)}
+.burger span{display:block;width:18px;height:2px;background:#fff;position:relative;border-radius:2px}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:#fff;border-radius:2px}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.scrim{position:fixed;inset:0;background:rgba(20,20,20,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(86vw,340px);background:var(--ink);color:var(--off);z-index:50;transform:translateX(105%);transition:transform .4s var(--ease);display:flex;flex-direction:column;padding:20px 22px 28px;overflow:auto}
+.drawer.on{transform:none}
+.drawer .x{align-self:flex-end;width:40px;height:40px;border-radius:50%;border:1px solid #444;color:var(--off);font-size:1.2rem}
+.drawer nav{display:flex;flex-direction:column;margin:14px 0}
+.drawer nav a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;font-family:var(--serif);font-weight:600;font-size:1.3rem;padding:11px 0;border-bottom:1px solid #2f2f2f;opacity:.85;transition:.2s}
+.drawer nav a:hover,.drawer nav a.cur{opacity:1;color:var(--orange)}
+.drawer nav a small{font-family:var(--sans);font-size:.7rem;color:#9a948a;font-weight:500}
+.drawer .auth{margin-top:auto;display:grid;gap:10px}
+.drawer .who{font-size:.8rem;color:#b9b2a6;word-break:break-all}
+
+/* layout */
+main.page{max-width:880px;margin:0 auto;padding:32px 20px 90px;animation:rise .55s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1.t,h2.t{font-family:var(--serif);font-weight:800;letter-spacing:-.02em;line-height:1.08}
+h1.t{font-size:clamp(2rem,6vw,3.1rem)}
+h2.t{font-size:1.5rem}
+.lead{color:var(--grey);font-size:1.05rem;margin-top:12px;max-width:56ch}
+.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--orange);margin-bottom:10px}
+.sec{margin-top:36px}
+.sec>h2{margin-bottom:14px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sec>h2 a,.link{font-family:var(--sans);font-size:.85rem;font-weight:700;color:var(--orange-d);text-decoration:none;background:none}
+.link:hover{text-decoration:underline}
+.panel{background:var(--off);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.grid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+.muted{color:var(--grey)}.small{font-size:.85rem}
+.empty{border:1.5px dashed var(--sand);border-radius:var(--r);padding:26px;text-align:center;color:var(--grey)}
+.empty b{display:block;color:var(--ink);font-family:var(--serif);font-size:1.1rem;margin-bottom:4px}
+.note{background:var(--sand);border-radius:12px;padding:12px 14px;font-size:.85rem;color:#4a453e}
+.note.warn{background:color-mix(in srgb,#E33B3B 11%,#fff);color:#7a1d1d}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--off);padding:3px 9px;border-radius:99px}
+.tag.o{background:var(--orange);color:#fff}.tag.g{background:var(--sand);color:var(--ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 24px;border-radius:99px;font-weight:700;background:var(--blue);color:#fff;text-decoration:none;transition:transform .2s var(--ease),background .2s,box-shadow .2s}
+.btn:hover{background:var(--red);transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(227,59,59,.6)}
+.btn:active{transform:none}
+.btn.sec2{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.btn.sec2:hover{background:var(--blue);color:#fff}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.light:hover{color:#fff}
+.btn.sm{min-height:36px;padding:0 16px;font-size:.85rem}
+.btn.danger{background:var(--danger)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.btn.block{width:100%}
+
+/* forms */
+label.f{display:block;font-weight:700;font-size:.9rem;margin:16px 0 6px}
+label.f small{font-weight:400;color:var(--grey)}
+.in{width:100%;min-height:48px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--white);transition:border .2s,box-shadow .2s}
+textarea.in{min-height:92px;resize:vertical}
+.in:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 4px rgba(242,106,33,.18)}
+.in.bad{border-color:var(--danger)}
+.err{color:var(--danger);font-size:.85rem;margin-top:6px;min-height:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--white);font-weight:500;font-size:.92rem;transition:.2s var(--ease)}
+.chip:hover{border-color:var(--blue)}
+.chip[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.chip.rm::after{content:" ×";opacity:.6}
+
+/* landing */
+.landing{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,30px);padding:24px;text-align:center;background:radial-gradient(900px 560px at 50% 40%,color-mix(in srgb,#265289 7%,#fff) 0%,#fff 70%);animation:fadeIn .8s ease both;transition:opacity .45s,transform .45s}
+.landing.leaving{opacity:0;transform:scale(1.03)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.wordmark{font-family:var(--serif);font-weight:800;text-transform:uppercase;letter-spacing:.16em;font-size:clamp(1.6rem,6.2vw,3.2rem);line-height:1.1;color:var(--ink)}
+.wordmark i{font-style:normal;color:var(--blue)}
+.logo{display:block;width:min(62vw,320px);height:auto;max-height:40vh;object-fit:contain;cursor:pointer;transform-origin:50% 92%}
+.logo.ph-logo{width:min(46vw,200px);color:var(--blue)}
+.logo.nod{animation:nod 1.15s .7s cubic-bezier(.45,.05,.3,1) 1 both}
+@keyframes nod{0%{transform:none}38%{transform:rotate(7deg) translateY(8px)}72%{transform:rotate(-1.5deg) translateY(-1px)}100%{transform:none}}
+.cta{font-size:1.05rem;min-height:56px;padding:0 34px}
+.cta .arr{transition:transform .25s var(--ease)}
+.cta:hover .arr{transform:translateX(5px)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.logo.nod{animation:none}}
+.prod{display:flex;flex-direction:column;gap:8px;padding:16px;border:1.5px solid var(--line);border-radius:16px;background:#fff;transition:border .2s,box-shadow .2s}
+.prod.sel{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,#265289 18%,#fff)}
+.prod h4{font-family:var(--serif);font-size:1.02rem;line-height:1.25}
+.prod .tags{display:flex;flex-wrap:wrap;gap:6px}
+.prod .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px;align-items:center}
+.prodgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tag.b{background:var(--blue);color:#fff}.tag.r{background:var(--red);color:#fff}
+.catfab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:35;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 9px 10px;background:var(--red);color:#fff;border-radius:14px 0 0 14px;text-decoration:none;font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;box-shadow:-4px 6px 18px -8px rgba(0,0,0,.45);transition:padding .2s,background .2s}
+.catfab[hidden]{display:none}
+.catfab:hover{background:var(--blue);padding-right:14px}
+.catfab svg{width:22px;height:22px}
+.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:4px;margin-top:20px}
+.tabs .chip{white-space:nowrap}
+
+/* onboarding */
+.prog{height:6px;border-radius:9px;background:var(--sand);overflow:hidden;margin-bottom:8px}
+.prog i{display:block;height:100%;background:var(--orange);border-radius:9px;transition:width .5s var(--ease)}
+.stepno{font-size:.78rem;color:var(--grey);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.q{margin-top:22px}
+.q h3{font-family:var(--serif);font-size:1.5rem;line-height:1.2;margin-bottom:6px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:30px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.scale .chip{padding:12px 0;text-align:center}
+.cat-row{padding:14px 0;border-bottom:1px solid var(--line)}
+.cat-row b{display:block;margin-bottom:8px}
+
+/* cards, lists */
+.item{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item h4{font-family:var(--serif);font-size:1.08rem}
+.stat{font-family:var(--serif);font-weight:800;font-size:2.4rem;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stats .panel{padding:16px}
+.stats .panel span{display:block;font-size:.78rem;color:var(--grey);margin-top:6px;font-weight:500}
+.hero{background:var(--ink);color:var(--off);border-radius:26px;padding:28px;position:relative;overflow:hidden}
+.hero h1{font-family:var(--serif);font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1}
+.hero p{color:#c9c2b5;margin-top:8px}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--blue)}
+.hero>*{position:relative;z-index:1}
+
+/* timeline */
+.tl{position:relative;margin-left:8px;padding-left:26px;border-left:2px solid var(--sand)}
+.tl .node{position:relative;margin-bottom:22px}
+.tl .node::before{content:"";position:absolute;left:-35px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--off);border:3px solid var(--sand)}
+.tl .node.done::before{background:var(--orange);border-color:var(--orange)}
+.tl .node.ci::before{background:var(--ink);border-color:var(--ink)}
+.tl .node.next::before{border-color:var(--orange)}
+.tl .when{font-size:.78rem;color:var(--grey);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.tl .card{background:var(--off);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:6px}
+.ph{width:100%;max-width:220px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:var(--sand);display:block;margin-top:10px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cmp figure img,.cmp .ph{max-width:none}
+.cmp figcaption{font-size:.8rem;color:var(--grey);margin-top:6px;font-weight:700}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+.gal .ph{margin:0}
+
+/* accordion */
+details.acc{background:var(--off);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+details.acc summary{list-style:none;cursor:pointer;padding:18px 20px;font-family:var(--serif);font-weight:600;font-size:1.12rem;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";font-size:1.5rem;color:var(--orange);transition:transform .3s}
+details.acc[open] summary::after{transform:rotate(45deg)}
+details.acc .body{padding:0 20px 20px;color:#3b3731}
+details.acc .body p{margin-top:10px}
+details.acc .body ul{margin:10px 0 0 20px}
+details.acc .body li{margin-top:6px}
+
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.badge{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--off);text-align:center}
+.badge .ic{width:54px;height:54px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;background:var(--orange);color:#fff;font-size:1.4rem}
+.badge.locked{opacity:.55}.badge.locked .ic{background:var(--sand);color:var(--grey)}
+.badge b{display:block;font-size:.92rem}.badge span{font-size:.78rem;color:var(--grey)}
+
+/* modal / toast */
+.modal{position:fixed;inset:0;z-index:70;background:rgba(20,20,20,.55);display:grid;place-items:end center;animation:fadeIn .25s both}
+.modal .box{background:var(--off);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:24px 22px 30px;animation:up .4s var(--ease) both}
+@media(min-width:640px){.modal{place-items:center}.modal .box{border-radius:24px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--off);padding:12px 20px;border-radius:99px;z-index:90;font-size:.9rem;animation:rise .35s both;max-width:90vw;text-align:center}
+.spin{width:36px;height:36px;border:4px solid var(--sand);border-top-color:var(--orange);border-radius:50%;animation:sp .8s linear infinite;margin:80px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.auth-card{max-width:440px;margin:0 auto}
+.foot{margin-top:50px;font-size:.78rem;color:var(--grey);text-align:center}
+@media(max-width:520px){.hdr .brand{display:none}.cmp{gap:8px}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:40px;font-family:sans-serif">Progress Matters needs JavaScript to run. Please enable it.</p></noscript>
+<div id="hdr"></div>
+<div id="app"></div>
+<div id="drawerRoot"></div>
+<a id="catfab" class="catfab" href="https://manmatters.com" target="_blank" rel="noopener" title="Open the Man Matters catalog on manmatters.com" aria-label="Open the Man Matters catalog on manmatters.com (opens in a new tab)" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16"/><path d="M9 8h7"/></svg><span>Catalog</span></a>
+<div id="overlay"></div>
+
+<script src="config.js" onerror="void 0"></script>
+<script>
+/* Man Matters catalog snapshot (from manmatters.com). Edit entries here to refresh names, stages, prices or links. */
+// Man Matters product catalog snapshot, collected from the official website (manmatters.com).
+// Names, stage labels, prices and links are as listed there. Prices and availability change,
+// so the app always links to the official product page. To refresh, edit the entries below.
+// doc:true marks products that list minoxidil or finasteride, which are medicines
+// (the app tells users to talk to a doctor before choosing these).
+window.PM_CATALOG_NOTE = "Catalog captured from manmatters.com in late 2026. Prices and availability may have changed.";
+window.PM_CATALOG = [
+  // ---- Hair: Stage 1 ----
+  {id:"dht-300", name:"DHT Blocking Shampoo (300ml)", cat:"Haircare", concerns:["hairfall","thinning"], stage:"Stage 1", price:429, size:"300ml", url:"https://manmatters.com/dp/anti-hair-fall-shampoo-300ml/10220967", note:"Listed with DHT blockers."},
+  {id:"dht-200", name:"DHT Blocking Shampoo (200ml)", cat:"Haircare", concerns:["hairfall","thinning"], stage:"Stage 1", price:399, size:"200ml", url:"https://manmatters.com/dp/anti-hair-fall-shampoo-200ml/1596", note:"Listed with DHT blockers."},
+  {id:"biotin-30", name:"Biotin Hair Gummies (30N)", cat:"Haircare", concerns:["hairfall","thinning"], stage:"Stage 1", price:549, size:"30 gummies", url:"https://manmatters.com/dp/biotin-hair-gummies-30n/1605", note:"Listed with biotin, vitamin A, vitamin C and zinc."},
+  {id:"adv-serum", name:"Advanced Hair Serum", cat:"Haircare", concerns:["hairfall","thinning"], stage:"Stage 1", price:649, size:"", url:"https://manmatters.com/dp/26166956", note:"A leave-on scalp serum."},
+  {id:"s1-kit", name:"Stage 1 Anti-Hairfall Kit", cat:"Haircare", concerns:["hairfall","thinning"], stage:"Stage 1", price:999, size:"Kit", url:"https://manmatters.com/dp/anti-hair-fall-shampoo-300ml/2025034", note:"A starter kit listed for preventing hair fall."},
+  {id:"s1-hairfall-kit", name:"Stage 1 Hairfall Kit", cat:"Haircare", concerns:["hairfall","thinning"], stage:"Stage 1", price:899, size:"Kit", url:"https://manmatters.com/dp/1x-anti-hairfall-shampoo-300ml-1x-hair-gummies/2025026", note:"Shampoo and gummies, listed for preventing hair fall."},
+  {id:"starter-control", name:"Hair Regrowth Control Starter Pack", cat:"Haircare", concerns:["hairfall","thinning"], stage:"Stage 1", price:699, size:"Pack", url:"https://manmatters.com/concerns/hair-fall", note:"Listed with a DHT blocker and biotin for Stage 1 hair thinning."},
+  {id:"scalp-massager", name:"Scalp Massager (1N)", cat:"Haircare", concerns:["hairfall","thinning","dandruff"], stage:"Tool", price:299, size:"1 piece", url:"https://manmatters.com/dp/scalp-massager-1n/17036119", note:"Listed for circulation and deep cleansing."},
+  // ---- Hair: Stage 2 and up (some contain medicines) ----
+  {id:"s2-kit", name:"Stage 2 Hair Regrowth Kit", cat:"Haircare", concerns:["thinning"], stage:"Stage 2", price:1198, size:"Kit", url:"https://manmatters.com/dp/hair-regrowth-kit/141464", note:"A kit listed for Stage 2.", doc:true},
+  {id:"growmax", name:"5% Minoxidil + Procapil (Growmax)", cat:"Haircare", concerns:["thinning"], stage:"Stage 2", price:699, size:"60ml", url:"https://manmatters.com/dp/minoxidil-5-procapil-60ml/1613", note:"Contains minoxidil.", doc:true},
+  {id:"s3-kit", name:"Stage 3 Hair Regrowth Kit", cat:"Haircare", concerns:["thinning"], stage:"Stage 3-4", price:1349, size:"Kit", url:"https://manmatters.com/dp/1x-minoxifin-1x-nourish-hair-gummies/2861144", note:"A kit listed for Stages 3 and 4.", doc:true},
+  {id:"s4-solution", name:"Stage 4 Hair Regrowth Solution", cat:"Haircare", concerns:["thinning"], stage:"Stage 4", price:1409, size:"Kit", url:"https://manmatters.com/dp/1x-minoxifin-1x-nourish-hair-gummies/26166915", note:"A kit listed for Stage 4.", doc:true},
+  {id:"minoxifin", name:"5% Minoxidil + 0.1% Finasteride (Minoxifin)", cat:"Haircare", concerns:["thinning"], stage:"Stage 3-4", price:799, size:"", url:"https://manmatters.com/dp/minoxidil-5-0-1-finasteride/2007083", note:"Contains minoxidil and finasteride.", doc:true},
+  {id:"minoxifin-adv", name:"Minoxifin Advanced (5% Minoxidil + 0.1% Finasteride)", cat:"Haircare", concerns:["thinning"], stage:"Stage 3-4", price:999, size:"", url:"https://manmatters.com/dp/minoxidil-5-0-1-finasteride/2025116", note:"Contains minoxidil and finasteride.", doc:true},
+  {id:"regime", name:"Advanced Hair Regrowth Regime", cat:"Haircare", concerns:["thinning"], stage:"Advanced", price:1599, size:"Regime", url:"https://manmatters.com/dp/1x-minoxifin-1x-nourish-hair-gummies/2025093", note:"Combines Minoxifin with Nourish hair gummies.", doc:true},
+  {id:"dermaroller", name:"1 MM Dermaroller for Hair", cat:"Haircare", concerns:["thinning"], stage:"Stage 3-4", price:299, size:"1 piece", url:"https://manmatters.com/dp/2023223", note:"A scalp tool listed for Stages 3 and 4."},
+  // ---- Dandruff ----
+  {id:"ads-daily", name:"Advance Daily Use Anti-Dandruff Shampoo", cat:"Haircare", concerns:["dandruff"], stage:"Dandruff", price:549, size:"", url:"https://manmatters.com/dp/advance-ads/2025050", note:"Listed for an oily and itchy scalp."},
+  {id:"ads-kit", name:"Anti-Dandruff Pro Kit", cat:"Haircare", concerns:["dandruff"], stage:"Dandruff", price:848, size:"Kit", url:"https://manmatters.com/dp/advance-ads/2025060", note:"Listed for an oily and itchy scalp."},
+  {id:"keto-2", name:"2% Ketoconazole Anti-Dandruff Shampoo (100ml)", cat:"Haircare", concerns:["dandruff"], stage:"Dandruff", price:349, size:"100ml", url:"https://manmatters.com/dp/p-ketoconazole-dandruff-shampoo/1144207", note:"Listed for severe dandruff, with 2% ketoconazole."},
+  {id:"keto-1", name:"1% Ketoconazole Shampoo (100ml)", cat:"Haircare", concerns:["dandruff"], stage:"Dandruff", price:null, size:"100ml", url:"https://manmatters.com/dp/1-ketoconazole-shampoo-100-ml/26166922", note:"Listed for dandruff and an itchy beard."},
+  {id:"flakes-lotion", name:"Flakes Removal Lotion", cat:"Haircare", concerns:["dandruff"], stage:"Dandruff", price:299, size:"", url:"https://manmatters.com/concerns/dandruff", note:"Listed for mild to severe flakes, with ichthyol pale and zinc."},
+  // ---- Skin ----
+  {id:"clean-wash", name:"CLEAN Oil Control Face Wash", cat:"Skincare", concerns:["skin"], stage:"Skin", price:null, size:"120ml", url:"https://manmatters.com/dp/1182231/", note:"An AHA and BHA face wash for oily skin."},
+  {id:"rejuv-serum", name:"REJUV Face Serum", cat:"Skincare", concerns:["skin"], stage:"Skin", price:null, size:"", url:"https://manmatters.com/dp/1254313/", note:"A face serum."},
+  {id:"acne-gel", name:"Anti Acne AHA BHA Gel", cat:"Skincare", concerns:["skin"], stage:"Skin", price:null, size:"", url:"https://manmatters.com/dp/3314994/", note:"An acne-care gel."},
+  {id:"block-sunscreen", name:"BLOCK Ultra Light Sunscreen", cat:"Skincare", concerns:["skin"], stage:"Skin", price:null, size:"", url:"https://manmatters.com/dp/3440699/", note:"A sunscreen."},
+  {id:"clear-starter", name:"Clear Skin Starter Pack", cat:"Skincare", concerns:["skin"], stage:"Skin", price:null, size:"Pack", url:"https://manmatters.com/dp/1369922/", note:"A skincare starter pack."},
+  {id:"acne-kit", name:"Acne Defense Kit", cat:"Skincare", concerns:["skin"], stage:"Skin", price:null, size:"Kit", url:"https://manmatters.com/dp/3315365/", note:"An acne-care kit."},
+  // ---- Beard ----
+  {id:"beard-gummies", name:"Beard Gummies (30N)", cat:"Beard Care", concerns:["beard"], stage:"Beard", price:null, size:"30 gummies", url:"https://manmatters.com/dp/22189260/", note:"Beard gummies."},
+  {id:"beard-kit-1", name:"Beard Growth Kit (1 Month Pack)", cat:"Beard Care", concerns:["beard"], stage:"Beard", price:null, size:"1 month", url:"https://manmatters.com/dp/26166966/", note:"A one-month beard kit."},
+  {id:"beard-kit-2", name:"Beard Growth Kit (2 Month Pack)", cat:"Beard Care", concerns:["beard"], stage:"Beard", price:null, size:"2 months", url:"https://manmatters.com/dp/26166967/", note:"A two-month beard kit."},
+  {id:"beardmax", name:"Beardmax 5% Minoxidil Beard Growth Serum", cat:"Beard Care", concerns:["beard"], stage:"Beard", price:null, size:"", url:"https://manmatters.com/dp/11954287/", note:"Contains minoxidil.", doc:true}
+];
+</script>
+<script>
+"use strict";
+/* =====================================================================
+   PROGRESS MATTERS: single-file app
+   Independent concept inspired by the Man Matters brand ecosystem.
+   Not an official Man Matters product.
+   ===================================================================== */
+const CFG = window.PM_CONFIG || {};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+const pad = n => String(n).padStart(2, '0');
+const dstr = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const todayStr = () => dstr(new Date());
+const parse = s => new Date(s + 'T00:00:00');
+const fmt = s => parse(s).toLocaleDateString(undefined, {day:'numeric', month:'short', year:'numeric'});
+const daysBetween = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+const addMonths = (s, m) => { const d = parse(s); const day = d.getDate(); d.setMonth(d.getMonth() + m); if (d.getDate() !== day) d.setDate(0); return dstr(d); };
+const tsDay = ts => dstr(new Date(ts));
+const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+
+/* ---------- state ---------- */
+const emptyData = () => ({profile:null, journeyStart:null, routines:[], checkins:[], points:[], reminders:[], redeemed:[]});
+const S = { user:null, data:emptyData(), ready:false, mode:'demo', cfgError:'', sb:null, recovery:false };
+
+/* ---------- constants ---------- */
+const CONCERNS = ['Hair thinning','Receding hairline','Hair fall','Dandruff','Skin concerns','Beard growth and maintenance','General grooming','Other'];
+const AGES = ['Under 18','18 to 24','25 to 34','35 to 44','45 to 54','55 and above'];
+const CATS = ['Haircare','Skincare','Beard Care','General Grooming'];
+const FREQS = ['As directed on the pack','Daily','Twice a day','Alternate days','2 to 3 times a week','Weekly','As needed'];
+const LEVELS = ['Not at all','Occasionally','Regularly','Daily'];
+const TIMES = ['Under 5 minutes','5 to 10 minutes','10 to 20 minutes','20 minutes or more'];
+const GOALS = ['Reduce hair fall','Look after my hairline','Healthier-looking skin','Better beard','Build a simple routine','Stay consistent','Feel more confident'];
+const PERCEIVED = ['Not sure','Feels worse','No change','Slightly better','Noticeably better'];
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MILESTONES = [1,2,3,6,9,12];
+const REWARDS = [
+  {id:'r1', name:'Sample reward: Free sticker pack', cost:100},
+  {id:'r2', name:'Sample reward: Early access to a new feature', cost:250},
+  {id:'r3', name:'Sample reward: Profile badge frame', cost:400}
+];
+const BADGES = [
+  {id:'b1', name:'Getting Started', desc:'Complete your details', icon:'★', test:d => !!d.profile},
+  {id:'b2', name:'Routine Builder', desc:'Add a routine', icon:'✓', test:d => d.routines.length >= 1},
+  {id:'b3', name:'First Check-in', desc:'Record a check-in', icon:'✎', test:d => d.checkins.length >= 1},
+  {id:'b4', name:'Regular', desc:'Record 5 check-ins', icon:'⟳', test:d => d.checkins.length >= 5},
+  {id:'b5', name:'3-Day Streak', desc:'Be active 3 days in a row', icon:'3', test:d => has(d, 'streak3')},
+  {id:'b6', name:'7-Day Streak', desc:'Be active 7 days in a row', icon:'7', test:d => has(d, 'streak7')},
+  {id:'b7', name:'One Month In', desc:'Reach your 1-month milestone', icon:'M', test:d => d.points.some(p => p.key.startsWith('ms:') && p.key.endsWith(':1'))},
+  {id:'b8', name:'Photo Journal', desc:'Add 2 progress photos', icon:'▣', test:d => d.checkins.filter(c => c.photo).length >= 2}
+];
+const has = (d, key) => d.points.some(p => p.key === key);
+
+/* ---------- logo + icons ---------- */
+const MUSTACHE_SVG = `<svg viewBox="0 0 64 32" aria-hidden="true" fill="currentColor"><path d="M32 17c-3-3-9-5-15-2-3 1.500-6 1-8-2-1 7 3 13 10 13 5 0 9-3 13-3s8 3 13 3c7 0 11-6 10-13-2 3-5 3.500-8 2-6-3-12-1-15 2z"/></svg>`;
+const LOGO_HTML = `<img id="logo" class="logo" src="logo.png" alt="Progress Matters logo" onerror="logoErr(this)">`;
+function logoErr(img) {
+  if (!img.dataset.tried) { img.dataset.tried = '1'; img.src = 'logo.svg'; return; }
+  const w = document.createElement('div'); w.id = 'logo'; w.className = 'logo ph-logo nod'; w.setAttribute('role', 'img'); w.setAttribute('aria-label', 'Progress Matters logo placeholder');
+  w.innerHTML = MUSTACHE_SVG.replace('<svg ', '<svg style="width:100%;height:auto" '); img.replaceWith(w);
+}
+
+/* ---------- Man Matters catalog helpers ---------- */
+const CATALOG = Array.isArray(window.PM_CATALOG) ? window.PM_CATALOG : [];
+const catById = id => CATALOG.find(p => p.id === id);
+const CONCERN_KEYS = {'Hair thinning':['thinning'], 'Receding hairline':['thinning'], 'Hair fall':['hairfall'], 'Dandruff':['dandruff'], 'Skin concerns':['skin'], 'Beard growth and maintenance':['beard']};
+const concernKeys = list => [...new Set((list || []).flatMap(c => CONCERN_KEYS[c] || []))];
+const STAGE_ORDER = s => ({'Stage 1':1, 'Tool':2, 'Stage 2':3, 'Stage 3-4':4, 'Stage 4':5, 'Advanced':6}[s] || 1);
+const isBundle = p => /kit|pack|regime/i.test(p.size || '') || /kit|pack|regime/i.test(p.name);
+const wantsSimple = pr => !!pr && (pr.time === 'Under 5 minutes' || (pr.consistency && pr.consistency <= 2) || pr.goal === 'Build a simple routine');
+function recommend(concerns, pr) {
+  const keys = concernKeys(concerns); if (!keys.length) return {start:[], doctor:[], keys};
+  const m = CATALOG.filter(p => p.concerns.some(k => keys.includes(k)));
+  const simple = wantsSimple(pr);
+  const goalBoost = p => (pr && pr.goal === 'Look after my hairline' && p.concerns.includes('thinning') ? -1 : 0) + (pr && pr.goal === 'Reduce hair fall' && p.concerns.includes('hairfall') ? -1 : 0);
+  const sort = (a, b) => (STAGE_ORDER(a.stage) + (simple && isBundle(a) ? 10 : 0) + goalBoost(a)) - (STAGE_ORDER(b.stage) + (simple && isBundle(b) ? 10 : 0) + goalBoost(b));
+  return {start:m.filter(p => !p.doc).sort(sort).slice(0, 8), doctor:m.filter(p => p.doc).sort(sort).slice(0, 5), keys, simple};
+}
+const money = p => p.price ? '₹' + p.price : '';
+function prodCard(p, o = {}) {
+  return `<div class="prod ${o.selected ? 'sel' : ''}"><div class="tags"><span class="tag g">${esc(p.cat)}</span><span class="tag b">${esc(p.stage)}</span>${p.doc ? '<span class="tag r">Talk to a doctor first</span>' : ''}</div>
+    <h4>${esc(p.name)}</h4>${o.why ? `<p class="small" style="color:var(--blue);font-weight:700">${esc(o.why)}</p>` : ''}<p class="small muted">${esc(p.note)}${p.price || p.size ? '<br>' + [money(p) && 'Listed at ' + money(p), p.size].filter(Boolean).map(esc).join(' · ') : ''}</p>
+    <div class="btns">${o.btn || ''}<a class="link" href="${esc(p.url)}" target="_blank" rel="noopener">View on manmatters.com ↗</a></div></div>`;
+}
+const catalogNote = () => `<p class="small muted" style="margin-top:12px">${esc(window.PM_CATALOG_NOTE || 'Catalog from manmatters.com.')} Progress Matters is independent and not affiliated with Man Matters. Recommendations match products to the concerns you chose. They aren’t a diagnosis or a promise of results.</p>`;
+const WHY = {thinning:'hair thinning', hairfall:'hair fall', dandruff:'dandruff', skin:'skin', beard:'your beard'};
+function whyText(p, r, pr) {
+  const hit = p.concerns.filter(k => r.keys.includes(k)).map(k => WHY[k]);
+  let t = hit.length ? 'Matches your focus on ' + hit.join(' and ') + '.' : '';
+  if (r.simple && !isBundle(p)) t += ' A single product, easy for a short routine.';
+  else if (pr && pr.goal === 'Build a simple routine' && isBundle(p)) t += ' Everything in one set.';
+  return t.trim();
+}
+function recoBlock(concerns, mode, pr) {
+  const r = recommend(concerns, pr);
+  if (!r.keys.length) return empty('Choose a concern to see matching products', 'Pick a grooming concern in your details and we’ll show Man Matters products that match it.', '<a class="btn sm" href="#/profile">Update my concerns</a>');
+  const btn = p => mode === 'pick' ? `<button type="button" class="btn sm ${ob.d.picks.includes(p.id) ? '' : 'sec2'}" data-act="ob-pick" data-id="${p.id}">${ob.d.picks.includes(p.id) ? '✓ Tracking' : 'Track this'}</button>` : `<button class="btn sm" data-act="rt-track" data-id="${p.id}">Track this product</button>`;
+  const sel = p => mode === 'pick' && ob.d.picks.includes(p.id);
+  return `<div class="prodgrid">${r.start.map(p => prodCard(p, {btn:btn(p), selected:sel(p), why:whyText(p, r, pr)})).join('')}</div>
+    ${r.doctor.length ? `<h3 style="font-family:var(--serif);margin:22px 0 6px">Doctor-guided options</h3><div class="note warn" style="margin-bottom:12px">These products list ingredients such as minoxidil or finasteride, which are medicines. Please talk to a doctor or dermatologist before choosing one. Man Matters’ stage labels are its own, and a doctor can help you work out what suits you.</div><div class="prodgrid">${r.doctor.map(p => prodCard(p, {btn:btn(p), selected:sel(p), why:whyText(p, r, pr)})).join('')}</div>` : ''}${catalogNote()}`;
+}
+
+/* =====================================================================
+   AUTH + DATA LAYER
+   Supabase mode: real accounts (config.js filled in).
+   Demo mode: accounts live only in this browser; clearly labelled in UI.
+   ===================================================================== */
+async function sha(text) {
+  try {
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  } catch (e) { let h = 0; for (const c of text) h = (h * 31 + c.charCodeAt(0)) | 0; return 'x' + h; }
+}
+const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+
+const Auth = {
+  async init() {
+    if (CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY) {
+      try {
+        await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js');
+        S.sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+        S.mode = 'supabase';
+        S.sb.auth.onAuthStateChange((ev) => {
+          if (ev === 'PASSWORD_RECOVERY') { S.recovery = true; setTimeout(() => go('/reset'), 0); }
+        });
+        const {data} = await S.sb.auth.getSession();
+        if (data.session) S.user = {id:data.session.user.id, email:data.session.user.email};
+      } catch (e) {
+        S.mode = 'demo'; S.cfgError = 'Could not reach Supabase, so the app is running in demo mode.';
+      }
+    }
+    if (S.mode === 'demo') { const e = lsGet('pm_session', null); if (e) S.user = {id:e, email:e}; }
+    if (S.user) await Data.load();
+    S.ready = true;
+  },
+  async signup(email, pw) {
+    if (S.mode === 'supabase') {
+      const {data, error} = await S.sb.auth.signUp({email, password:pw});
+      if (error) throw error;
+      if (!data.session) return {confirm:true};
+      S.user = {id:data.user.id, email:data.user.email};
+      S.data = emptyData(); return {};
+    }
+    const users = lsGet('pm_users', {});
+    if (users[email]) throw new Error('An account with this email already exists on this device. Try logging in.');
+    const salt = uid();
+    users[email] = {salt, hash:await sha(salt + pw)};
+    lsSet('pm_users', users); lsSet('pm_session', email);
+    S.user = {id:email, email}; S.data = emptyData(); return {};
+  },
+  async login(email, pw) {
+    if (S.mode === 'supabase') {
+      const {data, error} = await S.sb.auth.signInWithPassword({email, password:pw});
+      if (error) throw error;
+      S.user = {id:data.user.id, email:data.user.email};
+    } else {
+      const u = lsGet('pm_users', {})[email];
+      if (!u || u.hash !== await sha(u.salt + pw)) throw new Error('Email or password is incorrect.');
+      lsSet('pm_session', email); S.user = {id:email, email};
+    }
+    await Data.load();
+  },
+  async logout() {
+    if (S.mode === 'supabase') await S.sb.auth.signOut(); else { try { localStorage.removeItem('pm_session'); } catch (e) {} }
+    S.user = null; S.data = emptyData();
+  },
+  async recover(email) {
+    if (S.mode === 'supabase') {
+      const {error} = await S.sb.auth.resetPasswordForEmail(email, {redirectTo:location.origin + location.pathname});
+      if (error) throw error;
+      return 'If an account exists for that email, a reset link is on its way.';
+    }
+    if (!lsGet('pm_users', {})[email]) return 'No demo account with that email exists on this device.';
+    S.demoReset = email; return 'DEMO';
+  },
+  async setPassword(pw, email) {
+    if (S.mode === 'supabase') { const {error} = await S.sb.auth.updateUser({password:pw}); if (error) throw error; S.recovery = false; return; }
+    const users = lsGet('pm_users', {}); const salt = uid();
+    users[email] = {salt, hash:await sha(salt + pw)}; lsSet('pm_users', users); S.demoReset = null;
+  },
+  async deleteAccount() {
+    if (S.mode === 'supabase') {
+      await S.sb.storage.from('progress-photos').remove(S.data.checkins.map(c => c.photo).filter(p => p && p.startsWith('sb:')).map(p => p.slice(3)));
+      const {error} = await S.sb.rpc('delete_my_account');
+      if (error) throw error;
+      await S.sb.auth.signOut();
+    } else {
+      const users = lsGet('pm_users', {}); delete users[S.user.email]; lsSet('pm_users', users);
+      try { localStorage.removeItem('pm_data_' + S.user.id); localStorage.removeItem('pm_session'); } catch (e) {}
+    }
+    S.user = null; S.data = emptyData();
+  }
+};
+
+let saveTimer = null;
+const Data = {
+  key: () => 'pm_data_' + S.user.id,
+  async load() {
+    let d = null;
+    if (S.mode === 'supabase') {
+      const {data, error} = await S.sb.from('pm_data').select('data').eq('user_id', S.user.id).maybeSingle();
+      if (!error && data) d = data.data;
+    } else d = lsGet(Data.key(), null);
+    S.data = Object.assign(emptyData(), d || {});
+  },
+  save() {
+    if (!S.user) return;
+    if (S.mode === 'demo') { if (!lsSet(Data.key(), S.data)) toast('Storage is full on this device. Try deleting some photos.'); return; }
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(async () => {
+      const {error} = await S.sb.from('pm_data').upsert({user_id:S.user.id, data:S.data, updated_at:new Date().toISOString()});
+      if (error) toast('Could not save to the server: ' + error.message);
+    }, 500);
+  }
+};
+
+/* ---------- photos ---------- */
+const photoCache = new Map();
+async function resizeImage(file) {
+  const bmp = await createImageBitmap(file);
+  const max = 900, k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise(ok => c.toBlob(b => ok({blob:b, url:c.toDataURL('image/jpeg', .72)}), 'image/jpeg', .72));
+}
+async function storePhoto(file) {
+  const r = await resizeImage(file);
+  if (S.mode === 'supabase') {
+    const path = S.user.id + '/' + uid() + '.jpg';
+    const {error} = await S.sb.storage.from('progress-photos').upload(path, r.blob, {contentType:'image/jpeg'});
+    if (error) throw error;
+    return 'sb:' + path;
+  }
+  return r.url;
+}
+async function photoUrl(ref) {
+  if (!ref) return '';
+  if (!ref.startsWith('sb:')) return ref;
+  if (photoCache.has(ref)) return photoCache.get(ref);
+  const {data} = await S.sb.storage.from('progress-photos').createSignedUrl(ref.slice(3), 3600);
+  const u = data ? data.signedUrl : ''; photoCache.set(ref, u); return u;
+}
+async function removePhoto(ref) {
+  if (ref && ref.startsWith('sb:')) await S.sb.storage.from('progress-photos').remove([ref.slice(3)]);
+}
+function hydratePhotos(root = document) {
+  root.querySelectorAll('img[data-ref]').forEach(async img => {
+    const ref = img.dataset.ref; img.removeAttribute('data-ref');
+    const u = await photoUrl(ref); if (u) img.src = u; else img.alt = 'Photo unavailable';
+  });
+}
+const photoImg = (ref, alt, cls = 'ph') => `<img class="${cls}" data-ref="${esc(ref)}" alt="${esc(alt)}" loading="lazy">`;
+
+/* ---------- points ---------- */
+function award(key, pts, label, once) {
+  const d = S.data;
+  if (once && has(d, key)) return false;
+  d.points.push({id:uid(), ts:Date.now(), pts, label, key});
+  return true;
+}
+const balance = () => S.data.points.reduce((a, p) => a + p.pts, 0);
+function streak() {
+  const days = new Set(S.data.points.filter(p => p.pts > 0 && !p.key.startsWith('ms') && !p.key.startsWith('streak')).map(p => tsDay(p.ts)));
+  let d = new Date(); if (!days.has(dstr(d))) d.setDate(d.getDate() - 1);
+  let n = 0; while (days.has(dstr(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function afterAward() {
+  const s = streak(); let msg = '';
+  if (s >= 3 && award('streak3', 25, '3-day streak bonus', true)) msg = ' Streak bonus +25!';
+  if (s >= 7 && award('streak7', 75, '7-day streak bonus', true)) msg = ' Streak bonus +75!';
+  return msg;
+}
+
+/* =====================================================================
+   UI HELPERS
+   ===================================================================== */
+function toast(msg) {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 3600);
+}
+function modal(html) {
+  closeModal();
+  const m = document.createElement('div'); m.className = 'modal'; m.id = 'modal';
+  m.innerHTML = `<div class="box" role="dialog" aria-modal="true">${html}</div>`;
+  m.addEventListener('mousedown', e => { if (e.target === m) closeModal(); });
+  document.body.appendChild(m);
+  const f = m.querySelector('input,select,textarea'); if (f) f.focus();
+}
+function closeModal() { const m = $('#modal'); if (m) m.remove(); }
+const chipGroup = (name, opts, sel, multi) => `<div class="chips" data-group="${name}" data-multi="${multi ? 1 : 0}">` +
+  opts.map(o => `<button type="button" class="chip" aria-pressed="${(multi ? (sel || []).includes(o) : sel === o)}" data-val="${esc(o)}">${esc(o)}</button>`).join('') + '</div>';
+const getChips = (root, name) => [...root.querySelectorAll(`[data-group="${name}"] [aria-pressed=true]`)].map(b => b.dataset.val);
+const opts = (list, sel) => list.map(o => `<option ${o === sel ? 'selected' : ''}>${esc(o)}</option>`).join('');
+const empty = (t, s, btn) => `<div class="empty"><b>${t}</b>${s}${btn ? `<div style="margin-top:14px">${btn}</div>` : ''}</div>`;
+const modeBanner = () => S.mode === 'demo' ? `<div class="note warn" style="margin-bottom:18px"><b>Demo mode.</b> Accounts, data and photos are stored only in this browser on this device. This is not real, secure authentication. Connect Supabase (see README) to turn on real accounts.${S.cfgError ? ' ' + esc(S.cfgError) : ''}</div>` : '';
+
+/* ---------- navigation ---------- */
+const NAV = [
+  ['/', 'Home', ''], ['/dashboard', 'My Dashboard', ''], ['/routine', 'My Routine', ''], ['/journey', 'My Journey', ''],
+  ['/guidance', 'Guidance Centre', ''], ['/points', 'Mustache Points', ''], ['/profile', 'Profile', ''], ['/privacy', 'Privacy', ''], ['/about', 'About Us', '']
+];
+const PROTECTED = new Set(['dashboard', 'routine', 'journey', 'points', 'profile']);
+const route = () => (location.hash.replace(/^#\/?/, '').split('?')[0]) || '';
+function go(path) { location.hash = '#' + path; }
+
+function renderHeader() {
+  const r = route();
+  const fab = $('#catfab'); if (fab) fab.hidden = (r === '');
+  if (r === '') { $('#hdr').innerHTML = ''; $('#drawerRoot').innerHTML = ''; return; }
+  $('#hdr').innerHTML = `<header class="hdr"><a class="about" href="#/about">About Us</a><a class="brand" href="#/">Progress Matters</a>
+    <div class="hr"><a class="mbtn ${r === 'points' ? 'cur' : ''}" href="#/points" aria-label="Mustache Points${S.user ? ', ' + balance() + ' points' : ''}" title="Mustache Points">${MUSTACHE_SVG}${S.user ? `<span>${balance()}</span>` : ''}</a>
+    <button class="burger" data-act="menu" aria-label="Open menu" aria-expanded="false"><span></span></button></div></header>`;
+  $('#drawerRoot').innerHTML = `<div class="scrim" data-act="menu-close"></div>
+  <aside class="drawer" aria-label="Menu" aria-hidden="true"><button class="x" data-act="menu-close" aria-label="Close menu">×</button>
+    <nav>${NAV.map(([p, l]) => `<a href="#${p}" class="${('/' + r === p || (p === '/' && r === '')) ? 'cur' : ''}">${l}${PROTECTED.has(p.slice(1)) && !S.user ? '<small>log in</small>' : ''}</a>`).join('')}</nav>
+    <div class="auth">${S.user ? `<div class="who">Signed in as ${esc(S.user.email)}</div><button class="btn light block" data-act="logout">Log out</button>` :
+      `<a class="btn block" href="#/signup">Sign up</a><a class="btn sec2 block" style="color:var(--off);border-color:#555" href="#/login">Log in</a>`}</div></aside>`;
+}
+function menu(open) {
+  const d = $('.drawer'), s = $('.scrim'), b = $('.burger'); if (!d) return;
+  d.classList.toggle('on', open); s.classList.toggle('on', open);
+  d.setAttribute('aria-hidden', String(!open)); if (b) b.setAttribute('aria-expanded', String(open));
+  if (open) d.querySelector('.x').focus(); else if (b) b.focus();
+}
+
+/* =====================================================================
+   VIEWS
+   ===================================================================== */
+const V = {};
+
+V[''] = () => `<main class="landing" id="landing">
+  <h1 class="wordmark">Progress<br><i>Matters</i></h1>
+  ${LOGO_HTML}
+  <button class="btn cta" data-act="start">Alright, Let’s Get Grooming! <span class="arr" aria-hidden="true">→</span></button>
+</main>`;
+
+/* ---------- onboarding ---------- */
+const OB_STEPS = 6;
+const ob = { step:0, d:{}, err:'' };
+function obInit() {
+  const saved = lsGet('pm_draft', null);
+  const p = S.user && S.data.profile;
+  ob.d = Object.assign({concerns:[], routineLevels:{}, picks:[]}, p || saved || {});
+  if (!ob.d.concerns) ob.d.concerns = []; if (!ob.d.routineLevels) ob.d.routineLevels = {}; ob.d.picks = [];
+  if (!p && saved && saved.picks) ob.d.picks = [...saved.picks];
+  ob.step = ob.step || 0; ob.err = '';
+}
+function obStep() {
+  const d = ob.d, s = ob.step;
+  if (s === 0) return `<div class="q"><h3>First, what should we call you?</h3>
+    <label class="f" for="obName">First name</label><input class="in" id="obName" maxlength="40" autocomplete="given-name" value="${esc(d.name)}">
+    <label class="f">Age range</label>${chipGroup('age', AGES, d.age)}</div>`;
+  if (s === 1) return `<div class="q"><h3>What would you like help with?</h3><p class="muted">Pick as many as you like.</p><div style="margin-top:14px">${chipGroup('concerns', CONCERNS, d.concerns, true)}</div>
+    <div id="otherWrap" ${d.concerns.includes('Other') ? '' : 'hidden'}><label class="f" for="obOther">Tell us more</label><input class="in" id="obOther" maxlength="80" value="${esc(d.otherConcern)}"></div></div>`;
+  if (s === 2) return `<div class="q"><h3>What does your routine look like today?</h3><p class="muted">Be honest, there are no wrong answers.</p>
+    ${CATS.map(c => `<div class="cat-row"><b>${c}</b>${chipGroup('lv-' + c, LEVELS, d.routineLevels[c])}</div>`).join('')}</div>`;
+  if (s === 3) return `<div class="q"><h3>How much do you want to put in?</h3><p class="muted">This helps us suggest products that fit your time and your goals.</p>
+    <label class="f">How much time can you give grooming each day?</label>${chipGroup('time', TIMES, d.time)}
+    <label class="f">How consistent are you with routines? <small>(1 = rarely, 5 = always)</small></label>
+    <div class="scale" data-group="cons" data-multi="0">${[1,2,3,4,5].map(n => `<button type="button" class="chip" aria-pressed="${d.consistency === n}" data-val="${n}">${n}</button>`).join('')}</div>
+    <label class="f">What’s your main goal?</label>${chipGroup('goal', GOALS, d.goal)}</div>`;
+  if (s === 4) return `<div class="q"><h3>Man Matters products for you</h3><p class="muted" style="margin-bottom:16px">Thanks, that’s everything we needed. Based on your concerns, your routine and what you told us about your time and goals, here are products from the official Man Matters catalog. Choose the ones you use or plan to start, and we’ll track your progress with each one.</p>${recoBlock(d.concerns, 'pick', d)}</div>`;
+  const concerns = d.concerns.map(c => c === 'Other' && d.otherConcern ? 'Other: ' + d.otherConcern : c);
+  return `<div class="q"><div class="eyebrow">All done</div><h3>Nice to meet you, ${esc(d.name)}.</h3>
+    <p class="muted" style="margin-bottom:16px">Here’s what you told us. You can change any of it later in Profile.</p>
+    <div class="panel small"><p><b>Age range:</b> ${esc(d.age || 'Skipped')}</p><p><b>Focus:</b> ${esc(concerns.join(', ') || 'Skipped')}</p>
+    <p><b>Products to track:</b> ${esc(d.picks.map(i => (catById(i) || {name:i}).name).join(', ') || 'None chosen yet')}</p><p><b>Daily time:</b> ${esc(d.time || 'Skipped')}</p><p><b>Goal:</b> ${esc(d.goal || 'Skipped')}</p></div>
+    ${S.user ? '' : `<div class="note" style="margin-top:14px">Create a free account to save your answers and start tracking.${S.mode === 'demo' ? ' (Demo mode: stored on this device only.)' : ''}</div>`}</div>`;
+}
+V['start'] = () => {
+  if (ob.step === 0 && !ob.d.__init) { obInit(); ob.d.__init = 1; }
+  const pct = Math.round((ob.step / (OB_STEPS - 1)) * 100);
+  const last = ob.step === OB_STEPS - 1;
+  return `<main class="page" style="max-width:640px">
+    <div class="eyebrow">Add your details</div>
+    <h1 class="t">Let’s get to know you.</h1>
+    <p class="lead">Every grooming journey is different. Tell us a little about yourself so we can make yours more personal.</p>
+    <div style="margin-top:28px"><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${Math.max(pct, 6)}%"></i></div>
+    <div class="stepno">Step ${ob.step + 1} of ${OB_STEPS}</div></div>
+    <form id="obForm" novalidate>${obStep()}<div class="err" id="obErr" role="alert">${esc(ob.err)}</div>
+    <div class="nav"><button type="button" class="btn sec2" data-act="ob-back" ${ob.step === 0 ? 'hidden' : ''}>Back</button>
+      <div class="row">${ob.step > 0 && !last ? '<button type="button" class="link" data-act="ob-skip">Skip this step</button>' : ''}
+      <button type="submit" class="btn">${last ? (S.user ? 'Go to my dashboard' : 'Create my account') : 'Continue'}</button></div></div></form></main>`;
+};
+function obCollect() {
+  const f = $('#obForm'), d = ob.d, s = ob.step;
+  if (s === 0) { d.name = f.querySelector('#obName').value.trim(); d.age = getChips(f, 'age')[0] || ''; }
+  if (s === 1) { d.concerns = getChips(f, 'concerns'); const o = f.querySelector('#obOther'); d.otherConcern = d.concerns.includes('Other') && o ? o.value.trim() : ''; }
+  if (s === 2) CATS.forEach(c => { const v = getChips(f, 'lv-' + c)[0]; if (v) d.routineLevels[c] = v; });
+  if (s === 3) { d.time = getChips(f, 'time')[0] || ''; const c = getChips(f, 'cons')[0]; d.consistency = c ? +c : null; d.goal = getChips(f, 'goal')[0] || ''; }
+}
+/* Turns finished onboarding answers into a saved profile plus one tracked routine per chosen Man Matters product. */
+function finalizeDraft(draft) {
+  const {picks = [], __init, ...profile} = draft; delete profile.gender;
+  S.data.profile = profile; if (!S.data.journeyStart) S.data.journeyStart = todayStr();
+  picks.forEach(pid => { if (catById(pid) && !S.data.routines.some(r => r.productId === pid && !r.endDate)) S.data.routines.push({id:uid(), productId:pid, freq:'As directed on the pack', start:todayStr(), notes:''}); });
+  if (award('profile', 20, 'Completed your details', true)) afterAward();
+  Data.save();
+}
+function obRender() { render(); window.scrollTo({top:0, behavior:'smooth'}); }
+async function obSubmit(skip) {
+  if (!skip) obCollect(); else if (ob.step === 3) { /* products already live in state */ }
+  ob.err = '';
+  if (ob.step === 0) {
+    if (!ob.d.name) ob.err = 'Please tell us your first name.'; else if (!ob.d.age) ob.err = 'Please choose an age range.';
+    if (ob.err) return obRender2();
+  }
+  if (ob.step === 1 && !skip && ob.d.concerns.includes('Other') && !ob.d.otherConcern) { ob.err = 'Add a few words for “Other”, or untick it.'; return obRender2(); }
+  if (ob.step < OB_STEPS - 1) { ob.step++; return obRender(); }
+  const draft = {...ob.d}; delete draft.__init;
+  if (S.user) { finalizeDraft(draft); toast('Saved. Welcome, ' + draft.name + '!'); ob.step = 0; ob.d = {}; go('/dashboard'); }
+  else { lsSet('pm_draft', draft); ob.step = 0; ob.d = {}; go('/signup'); }
+}
+function obRender2() { render(); const e = $('#obErr'); if (e) e.scrollIntoView({block:'center'}); }
+
+/* ---------- auth views ---------- */
+const authWrap = (title, sub, body) => `<main class="page"><div class="auth-card"><div class="eyebrow">Progress Matters</div><h1 class="t">${title}</h1><p class="lead">${sub}</p>${modeBanner()}${body}</div></main>`;
+V['signup'] = () => authWrap('Create your account', 'Save your details and start tracking your progress.', `
+  <form data-form="signup" novalidate><label class="f" for="e">Email</label><input class="in" id="e" type="email" autocomplete="email" required>
+  <label class="f" for="p">Password <small>(at least 8 characters)</small></label><input class="in" id="p" type="password" autocomplete="new-password" required>
+  <label class="f" for="p2">Confirm password</label><input class="in" id="p2" type="password" autocomplete="new-password" required>
+  <div class="err" role="alert"></div><button class="btn block" style="margin-top:18px">Sign up</button></form>
+  <p class="small muted" style="margin-top:16px">Already have an account? <a href="#/login"><b>Log in</b></a></p>`);
+V['login'] = () => authWrap('Welcome back', 'Log in to pick up where you left off.', `
+  <form data-form="login" novalidate><label class="f" for="e">Email</label><input class="in" id="e" type="email" autocomplete="email" required>
+  <label class="f" for="p">Password</label><input class="in" id="p" type="password" autocomplete="current-password" required>
+  <div class="err" role="alert"></div><button class="btn block" style="margin-top:18px">Log in</button></form>
+  <p class="small" style="margin-top:16px"><a href="#/forgot">Forgot your password?</a></p>
+  <p class="small muted" style="margin-top:8px">New here? <a href="#/signup"><b>Create an account</b></a></p>`);
+V['forgot'] = () => authWrap('Reset your password', S.mode === 'supabase' ? 'Enter your email and we’ll send you a reset link.' : 'Demo mode: enter the email of an account on this device to set a new password.', `
+  <form data-form="forgot" novalidate><label class="f" for="e">Email</label><input class="in" id="e" type="email" autocomplete="email" required>
+  <div class="err" role="alert"></div><button class="btn block" style="margin-top:18px">${S.mode === 'supabase' ? 'Send reset link' : 'Continue'}</button></form>
+  <p class="small" style="margin-top:16px"><a href="#/login">Back to log in</a></p>`);
+V['reset'] = () => (S.recovery || S.demoReset) ? authWrap('Choose a new password', 'Pick something you haven’t used elsewhere.', `
+  <form data-form="reset" novalidate><label class="f" for="p">New password</label><input class="in" id="p" type="password" autocomplete="new-password" required>
+  <label class="f" for="p2">Confirm password</label><input class="in" id="p2" type="password" autocomplete="new-password" required>
+  <div class="err" role="alert"></div><button class="btn block" style="margin-top:18px">Update password</button></form>`)
+  : authWrap('Reset link needed', 'Open the reset link from your email, or request a new one.', `<a class="btn" href="#/forgot">Request a reset link</a>`);
+
+async function submitForm(form) {
+  const kind = form.dataset.form, err = form.querySelector('.err'), btn = form.querySelector('button:not([type=button])');
+  const val = id => (form.querySelector('#' + id) || {}).value || '';
+  const fail = m => { err.textContent = m; };
+  err.textContent = '';
+  try {
+    if (kind === 'signup' || kind === 'login') {
+      const email = val('e').trim().toLowerCase(), pw = val('p');
+      if (!validEmail(email)) return fail('Please enter a valid email address.');
+      if (kind === 'signup') {
+        if (pw.length < 8) return fail('Your password needs at least 8 characters.');
+        if (pw !== val('p2')) return fail('The two passwords don’t match.');
+      } else if (!pw) return fail('Please enter your password.');
+      btn.disabled = true;
+      if (kind === 'signup') {
+        const r = await Auth.signup(email, pw);
+        if (r.confirm) { form.innerHTML = `<div class="note"><b>Check your email.</b> We’ve sent a confirmation link to ${esc(email)}. Open it, then come back and log in.</div><a class="btn block" style="margin-top:16px" href="#/login">Go to log in</a>`; return; }
+        const draft = lsGet('pm_draft', null);
+        if (draft) { finalizeDraft(draft); try { localStorage.removeItem('pm_draft'); } catch (e) {} toast('Account created. Welcome, ' + draft.name + '!'); go('/dashboard'); }
+        else { toast('Account created.'); go('/start'); }
+      } else {
+        await Auth.login(email, pw);
+        if (!S.data.profile) { const draft = lsGet('pm_draft', null); if (draft) { finalizeDraft(draft); try { localStorage.removeItem('pm_draft'); } catch (e) {} } }
+        go(S.data.profile ? '/dashboard' : '/start');
+      }
+      renderHeader();
+    } else if (kind === 'forgot') {
+      const email = val('e').trim().toLowerCase(); if (!validEmail(email)) return fail('Please enter a valid email address.');
+      btn.disabled = true; const m = await Auth.recover(email);
+      if (m === 'DEMO') go('/reset'); else form.innerHTML = `<div class="note">${esc(m)}</div>`;
+    } else if (kind === 'reset') {
+      const pw = val('p'); if (pw.length < 8) return fail('Your password needs at least 8 characters.'); if (pw !== val('p2')) return fail('The two passwords don’t match.');
+      btn.disabled = true; await Auth.setPassword(pw, S.demoReset); toast('Password updated. Please log in.'); go('/login');
+    }
+  } catch (e) { fail(e.message || 'Something went wrong. Please try again.'); if (btn) btn.disabled = false; }
+}
+
+/* ---------- dashboard ---------- */
+function nextReminder(r) {
+  const now = new Date(); const [h, m] = r.time.split(':').map(Number);
+  for (let i = 0; i < 8; i++) {
+    const d = new Date(now); d.setDate(now.getDate() + i); d.setHours(h, m, 0, 0);
+    if (d > now && (r.day === 'Every day' || DAYS[d.getDay()] === r.day)) return d;
+  }
+  return null;
+}
+const rname = r => (catById(r.productId) || {name:r.name || 'Product'}).name;
+const guideConcerns = keys => {
+  const G = {
+    hairfall:['Hair fall', 'Losing some hair every day is normal. Man Matters labels many hair products by “stage”, and Stage 1 items are its starting options. Use a product as directed, check in regularly, and see a doctor if shedding is sudden, patchy or heavy.'],
+    thinning:['Thinning and receding hairline', 'Man Matters has a hair test on its site to help place you on its stage scale. Products at higher stages list medicines such as minoxidil or finasteride, so please talk to a doctor or dermatologist before choosing one.'],
+    dandruff:['Dandruff', 'Flakes and an itchy scalp can have different causes. Man Matters lists different shampoos for everyday use and for severe dandruff. Follow the directions on the pack, and see a doctor if it persists, or your scalp is red, sore or sore-looking.'],
+    skin:['Skin', 'Patch test a new product first, introduce one product at a time, and check the label if it contains exfoliating acids, which can make skin more sensitive to the sun. Stop and ask a doctor if you get redness, burning or swelling.'],
+    beard:['Beard', 'Patchy growth often comes down to genetics and age. Beard products that contain minoxidil are medicines, so talk to a doctor before using one.']
+  };
+  return keys.map(k => G[k]).filter(Boolean).map(g => `<div class="panel" style="margin-bottom:10px"><b>${g[0]}</b><p class="small" style="margin-top:6px">${g[1]}</p></div>`).join('');
+};
+V['dashboard'] = () => {
+  const d = S.data, p = d.profile || {}, today = todayStr();
+  const active = d.routines.filter(r => !r.endDate), recent = [...d.checkins].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  const rem = d.reminders.map(r => ({r, at:nextReminder(r)})).filter(x => x.at).sort((a, b) => a.at - b.at).slice(0, 3);
+  const hour = new Date().getHours(), g = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const first = active.map(r => r.start).sort()[0], days = first ? Math.max(0, daysBetween(first, today)) : 0;
+  const tracked = new Set(d.routines.filter(r => !r.endDate).map(r => r.productId));
+  const rec = recommend(p.concerns, p).start.filter(x => !tracked.has(x.id)).slice(0, 3);
+  return `<main class="page">
+    <div class="hero"><div class="eyebrow">My Dashboard</div><h1>${g}, ${esc(p.name || 'there')}.</h1>
+    <p>${active.length ? `Day ${days + 1} of your Man Matters journey · ${active.length} product${active.length > 1 ? 's' : ''} tracked.` : 'Choose a Man Matters product to start tracking your progress.'}</p>
+    <div class="row" style="margin-top:18px">${active.length ? '<a class="btn light" href="#/journey" data-new="1">Record a check-in</a>' : '<button class="btn light" data-act="rt-add">Choose a product</button>'}</div></div>
+    ${!d.profile ? `<div class="note warn" style="margin-top:16px">Your details are missing. <a href="#/start"><b>Add them now</b></a> to get product recommendations.</div>` : ''}
+    <div class="stats sec"><div class="panel"><div class="stat">${days}</div><span>days on your journey</span></div>
+      <div class="panel"><div class="stat">${active.length}</div><span>product${active.length === 1 ? '' : 's'} tracked</span></div>
+      <div class="panel"><div class="stat">${d.checkins.length}</div><span>check-ins</span></div>
+      <div class="panel"><div class="stat" style="color:var(--red)">${balance()}</div><span>Mustache Points</span></div></div>
+    <div class="sec"><h2 class="t">Quick actions</h2><div class="row">
+      <button class="btn sm" data-act="rt-add">Track a Man Matters product</button><a class="btn sm sec2" href="#/journey">Open my journey</a><a class="btn sm sec2" href="#/guidance">Read guidance</a><a class="btn sm sec2" href="#/points">Mustache Points</a></div></div>
+    <div class="grid2 sec">
+      <div><h2 class="t" style="margin-bottom:10px">Journey summary</h2><div class="panel">${active.length ? active.slice(0, 5).map(r => { const n = d.checkins.filter(c => c.routineId === r.id).length; return `<div class="item"><div><h4>${esc(rname(r))}</h4><span class="small muted">Day ${Math.max(0, daysBetween(r.start, today)) + 1} · ${n} check-in${n === 1 ? '' : 's'}</span></div></div>`; }).join('') + `<a class="link" href="#/routine">Manage my products →</a>` : empty('No products tracked yet', 'Pick a Man Matters product so every check-in is about the product you’re actually using.', '<button class="btn sm" data-act="rt-add">Choose a product</button>')}</div></div>
+      <div><h2 class="t" style="margin-bottom:10px">Recent check-ins</h2><div class="panel">${recent.length ? recent.map(c => { const r = d.routines.find(x => x.id === c.routineId); return `<div class="item"><div><h4>${fmt(c.date)}</h4><span class="small muted">${r ? esc(rname(r)) + ' · ' : ''}Felt: ${esc(c.perceived || 'Not sure')} · Consistency ${c.consistency}/5</span></div></div>`; }).join('') + `<a class="link" href="#/journey">View all →</a>` : empty('No check-ins yet', 'A short check-in every few weeks builds a real picture.', active.length ? '<a class="btn sm" href="#/journey" data-new="1">Record one</a>' : '')}</div></div>
+    </div>
+    ${rec.length ? `<div class="sec"><h2 class="t">Recommended for you <a href="#/guidance">See all →</a></h2><div class="prodgrid">${rec.map(x => prodCard(x, {btn:`<button class="btn sm" data-act="rt-track" data-id="${x.id}">Track this product</button>`, why:whyText(x, recommend(p.concerns, p), p)})).join('')}</div>${catalogNote()}</div>` : ''}
+    <div class="sec"><h2 class="t" style="margin-bottom:10px">Upcoming reminders</h2><div class="panel">${rem.length ? rem.map(x => `<div class="item"><div><h4>${esc(x.r.label)}</h4><span class="small muted">${x.at.toLocaleDateString(undefined, {weekday:'long', day:'numeric', month:'short'})} at ${esc(x.r.time)}</span></div></div>`).join('') : empty('No reminders set', 'Reminders show up here on your dashboard. They don’t send emails or notifications.', '<a class="btn sm sec2" href="#/profile">Manage reminders</a>')}</div></div>
+  </main>`;
+};
+
+/* ---------- routine (Man Matters products being tracked) ---------- */
+V['routine'] = () => {
+  const act = S.data.routines.filter(r => !r.endDate), old = S.data.routines.filter(r => r.endDate);
+  const card = r => { const p = catById(r.productId); return `<div class="item"><div><h4>${esc(rname(r))}</h4>${p ? `<span class="tag g">${esc(p.cat)}</span> <span class="tag b">${esc(p.stage)}</span>` : ''}
+      <p class="small muted" style="margin-top:6px">${esc(r.freq)} · started ${fmt(r.start)}${r.endDate ? ' · stopped ' + fmt(r.endDate) : ''}</p>${r.notes ? `<p class="small" style="margin-top:6px">${esc(r.notes)}</p>` : ''}${p ? `<a class="link" href="${esc(p.url)}" target="_blank" rel="noopener">View on manmatters.com ↗</a>` : ''}</div>
+      <div class="row" style="justify-content:flex-end">${r.endDate ? `<button class="btn sm sec2" data-act="rt-resume" data-id="${r.id}">Resume</button><button class="btn sm sec2" data-act="rt-del" data-id="${r.id}">Remove</button>`
+      : `<button class="btn sm sec2" data-act="rt-edit" data-id="${r.id}">Edit</button><button class="btn sm sec2" data-act="rt-stop" data-id="${r.id}">Discontinue</button>`}</div></div>`; };
+  return `<main class="page"><div class="row sp"><div><div class="eyebrow">My Routine</div><h1 class="t">The Man Matters products you use.</h1></div><button class="btn" data-act="rt-add">Add a product</button></div>
+    <p class="lead">Choose from the official Man Matters catalog. Your journey and check-ins follow each product you track here.</p>
+    <div class="sec"><h2 class="t">Active</h2>${act.length ? CATS.map(c => { const l = act.filter(r => (catById(r.productId) || {cat:'Haircare'}).cat === c); return l.length ? `<div class="panel" style="margin-bottom:12px"><div class="eyebrow">${c}</div>${l.map(card).join('')}</div>` : ''; }).join('') : empty('Nothing tracked yet', 'Add your first Man Matters product to begin.', '<button class="btn sm" data-act="rt-add">Add a product</button>')}</div>
+    ${old.length ? `<div class="sec"><h2 class="t">Discontinued</h2><div class="panel">${old.map(card).join('')}</div></div>` : ''}
+    ${catalogNote()}</main>`;
+};
+S.catF = {q:'', cat:'All'};
+function pickerList() {
+  const q = S.catF.q.toLowerCase(), c = S.catF.cat;
+  const l = CATALOG.filter(p => (c === 'All' || p.cat === c) && (!q || (p.name + ' ' + p.note + ' ' + p.stage).toLowerCase().includes(q)));
+  return l.length ? `<div class="prodgrid">${l.map(p => prodCard(p, {btn:`<button type="button" class="btn sm" data-act="rt-pick" data-id="${p.id}">Select</button>`})).join('')}</div>` : empty('No products match', 'Try a different word or category.');
+}
+function routineForm(r, pid) {
+  if (!CATALOG.length) return toast('The product catalog is unavailable.');
+  if (!r && !pid) {
+    S.catF = {q:'', cat:'All'};
+    modal(`<h2 class="t">Choose a Man Matters product</h2><p class="small muted" style="margin:6px 0 14px">From the official catalog. Prices are as listed when captured.</p>
+      <input class="in" id="catQ" placeholder="Search products" autocomplete="off">
+      <div class="chips" style="margin:12px 0">${['All', ...CATS.filter(c => CATALOG.some(p => p.cat === c))].map(c => `<button type="button" class="chip" data-act="cat-f" data-c="${c}" aria-pressed="${c === 'All'}">${c}</button>`).join('')}</div>
+      <div id="catList">${pickerList()}</div><div class="row" style="margin-top:16px"><button type="button" class="btn sec2" data-act="close">Cancel</button></div>`);
+    return;
+  }
+  const p = catById(r ? r.productId : pid), v = r || {freq:'As directed on the pack', start:todayStr()};
+  modal(`<h2 class="t">${r ? 'Edit' : 'Track'} this product</h2>
+    <div style="margin:12px 0">${p ? prodCard(p) : ''}</div>
+    <form data-form="routine" data-id="${r ? r.id : ''}" data-pid="${p ? p.id : ''}" novalidate>
+    <label class="f" for="rf">How often do you use it?</label><select class="in" id="rf">${opts(FREQS, v.freq)}</select>
+    <label class="f" for="rs">Start date</label><input class="in" id="rs" type="date" max="${todayStr()}" value="${v.start}">
+    <label class="f" for="rt">Notes <small>(optional)</small></label><textarea class="in" id="rt" maxlength="400">${esc(v.notes)}</textarea>
+    <div class="err" role="alert"></div><div class="row" style="margin-top:18px"><button class="btn">Save</button><button type="button" class="btn sec2" data-act="close">Cancel</button></div></form>`);
+}
+function saveRoutine(form) {
+  const v = id => form.querySelector('#' + id).value.trim(), err = form.querySelector('.err');
+  if (!v('rs')) return err.textContent = 'Please choose a start date.';
+  const rec = {freq:v('rf'), start:v('rs'), notes:v('rt')};
+  const id = form.dataset.id, pid = form.dataset.pid; let msg = 'Product updated.';
+  if (id) Object.assign(S.data.routines.find(r => r.id === id), rec);
+  else {
+    if (S.data.routines.some(r => r.productId === pid && !r.endDate)) return err.textContent = 'You’re already tracking this product.';
+    S.data.routines.push({id:uid(), productId:pid, ...rec}); S.jid = S.data.routines[S.data.routines.length - 1].id; msg = 'Now tracking this product.';
+    if (award('rt-' + todayStr(), 10, 'Started tracking a product', true)) msg += ' +10 points' + afterAward();
+  }
+  Data.save(); closeModal(); toast(msg); render();
+}
+
+/* ---------- journey (per product) ---------- */
+V['journey'] = () => {
+  const d = S.data, today = todayStr();
+  const rs = [...d.routines].sort((a, b) => (a.endDate ? 1 : 0) - (b.endDate ? 1 : 0));
+  if (!rs.length) return `<main class="page"><div class="eyebrow">My Journey</div><h1 class="t">Your progress, in your own words.</h1><div class="sec">${empty('Choose a product to start your journey', 'Your journey tracks the Man Matters product you’re using, not products in general.', '<button class="btn sm" data-act="rt-add">Choose a Man Matters product</button>')}</div></main>`;
+  const sel = rs.find(r => r.id === S.jid) || rs[0]; S.jid = sel.id;
+  const st = sel.start, days = Math.max(0, daysBetween(st, today)), p = catById(sel.productId);
+  const ms = MILESTONES.map(m => ({m, date:addMonths(st, m)})), nextM = ms.find(x => x.date > today);
+  const cis = d.checkins.filter(c => c.routineId === sel.id);
+  const items = [{date:st, type:'start'}];
+  ms.forEach(x => items.push({date:x.date, type:'ms', m:x.m})); cis.forEach(c => items.push({date:c.date, type:'ci', c}));
+  items.sort((a, b) => a.date.localeCompare(b.date) || (a.type === 'ci' ? 1 : -1));
+  const node = it => {
+    if (it.type === 'start') return `<div class="node done"><div class="when">${fmt(it.date)}</div><div class="card"><b>Started ${esc(rname(sel))}</b><div class="small muted">Day 1</div></div></div>`;
+    if (it.type === 'ms') { const reached = it.date <= today; return `<div class="node ${reached ? 'done' : 'next'}"><div class="when">${fmt(it.date)} · ${reached ? 'Reached' : 'Upcoming'}</div><div class="card"><b>${it.m}-month milestone</b><div class="small muted">${reached ? 'A good moment to look back at your photos and notes.' : daysBetween(today, it.date) + ' days to go. A check-in around this date would be ideal.'}</div></div></div>`; }
+    const c = it.c;
+    return `<div class="node ci"><div class="when">${fmt(c.date)} · Check-in</div><div class="card">
+      <div class="row sp"><b>Felt: ${esc(c.perceived || 'Not sure')}</b><span class="tag g">Consistency ${c.consistency}/5</span></div>
+      ${c.changes ? `<p class="small" style="margin-top:8px"><b>Noticed:</b> ${esc(c.changes)}</p>` : ''}${c.problems ? `<p class="small" style="margin-top:6px"><b>Difficulties:</b> ${esc(c.problems)}</p>` : ''}${c.notes ? `<p class="small" style="margin-top:6px"><b>Notes:</b> ${esc(c.notes)}</p>` : ''}
+      ${c.photo ? photoImg(c.photo, 'Progress photo from ' + fmt(c.date)) : ''}
+      <button class="link" style="margin-top:10px" data-act="ci-del" data-id="${c.id}">Delete this check-in</button></div></div>`;
+  };
+  const photos = cis.filter(c => c.photo).sort((a, b) => a.date.localeCompare(b.date));
+  return `<main class="page"><div class="row sp"><div><div class="eyebrow">My Journey</div><h1 class="t">Your progress, in your own words.</h1></div>${sel.endDate ? '' : '<button class="btn" data-act="ci-add">New check-in</button>'}</div>
+    <div class="tabs" role="tablist" aria-label="Tracked products">${rs.map(r => `<button class="chip" role="tab" data-act="j-sel" data-id="${r.id}" aria-pressed="${r.id === sel.id}">${esc(rname(r))}${r.endDate ? ' (stopped)' : ''}</button>`).join('')}</div>
+    <div class="note" style="margin-top:16px">This journey follows <b>${esc(rname(sel))}</b>${p ? ` (<a href="${esc(p.url)}" target="_blank" rel="noopener">official page ↗</a>)` : ''}. Everything here is your personal observation, not a clinical measurement. Progress isn’t always visible week to week, and that’s normal.</div>
+    <div class="stats sec"><div class="panel"><div class="stat">${days}</div><span>days since ${fmt(st)}</span></div><div class="panel"><div class="stat">${cis.length}</div><span>check-ins for this product</span></div>
+      <div class="panel"><div class="stat">${nextM ? daysBetween(today, nextM.date) : '–'}</div><span>${nextM ? `days to the ${nextM.m}-month milestone` : 'all milestones reached'}</span></div></div>
+    <div class="sec"><h2 class="t">Timeline</h2><div class="tl">${items.map(node).join('')}</div></div>
+    <div class="sec"><h2 class="t">Photo comparison</h2>${photos.length >= 2 ? `<div class="panel"><div class="grid2">
+      <div><label class="f" for="cmpA" style="margin-top:0">Earlier</label><select class="in" id="cmpA">${photos.map((q, i) => `<option value="${q.id}" ${i === 0 ? 'selected' : ''}>${fmt(q.date)}</option>`).join('')}</select></div>
+      <div><label class="f" for="cmpB" style="margin-top:0">Later</label><select class="in" id="cmpB">${photos.map((q, i) => `<option value="${q.id}" ${i === photos.length - 1 ? 'selected' : ''}>${fmt(q.date)}</option>`).join('')}</select></div></div>
+      <div class="cmp" id="cmp"></div><p class="small muted" style="margin-top:12px">Lighting, angle and hair length change how photos look. Try to take them in the same spot each time.</p></div>`
+      : empty('Add at least two photos', photos.length ? 'You have one so far. Add another at your next check-in to compare.' : 'Add a photo to a check-in to start a private photo timeline.')}</div>
+  </main>`;
+};
+function checkinForm() {
+  const act = S.data.routines.filter(r => !r.endDate); if (!act.length) return toast('Track a Man Matters product first.');
+  modal(`<h2 class="t">New check-in</h2><form data-form="checkin" novalidate>
+    <label class="f" for="cr">Which product is this check-in for?</label><select class="in" id="cr">${act.map(r => `<option value="${r.id}" ${r.id === S.jid ? 'selected' : ''}>${esc(rname(r))}</option>`).join('')}</select>
+    <label class="f" for="cd">Date</label><input class="in" id="cd" type="date" max="${todayStr()}" value="${todayStr()}">
+    <label class="f">How consistent were you with it?</label>
+    <div class="scale" data-group="cons" data-multi="0">${[1,2,3,4,5].map(n => `<button type="button" class="chip" aria-pressed="false" data-val="${n}">${n}</button>`).join('')}</div>
+    <div class="small muted" style="margin-top:6px">1 = rarely · 5 = every time</div>
+    <label class="f">How do you feel your progress is going?</label>${chipGroup('perc', PERCEIVED, 'Not sure')}
+    <label class="f" for="cc">Changes you’ve noticed <small>(optional)</small></label><textarea class="in" id="cc" maxlength="500"></textarea>
+    <label class="f" for="cp">Problems or difficulties <small>(optional)</small></label><textarea class="in" id="cp" maxlength="500"></textarea>
+    <label class="f" for="cn">Additional notes <small>(optional)</small></label><textarea class="in" id="cn" maxlength="500"></textarea>
+    <label class="f" for="cph">Photo <small>(optional, stays private to you)</small></label><input class="in" id="cph" type="file" accept="image/*">
+    <div class="err" role="alert"></div><div class="row" style="margin-top:18px"><button class="btn">Save check-in</button><button type="button" class="btn sec2" data-act="close">Cancel</button></div></form>`);
+}
+async function saveCheckin(form) {
+  const err = form.querySelector('.err'), btn = form.querySelector('button.btn');
+  const date = form.querySelector('#cd').value, cons = getChips(form, 'cons')[0], rid = form.querySelector('#cr').value;
+  if (!date) return err.textContent = 'Please choose a date.';
+  if (!cons) return err.textContent = 'Please rate how consistent you were (1 to 5).';
+  btn.disabled = true; let photo = '';
+  try { const f = form.querySelector('#cph').files[0]; if (f) { if (!f.type.startsWith('image/')) throw new Error('Please choose an image file.'); photo = await storePhoto(f); } }
+  catch (e) { err.textContent = 'Could not add the photo: ' + (e.message || 'unknown error'); btn.disabled = false; return; }
+  const v = id => form.querySelector('#' + id).value.trim(), r = S.data.routines.find(x => x.id === rid);
+  S.data.checkins.push({id:uid(), routineId:rid, date, consistency:+cons, perceived:getChips(form, 'perc')[0] || 'Not sure', changes:v('cc'), problems:v('cp'), notes:v('cn'), photo});
+  S.jid = rid; let msg = 'Check-in saved.', pts = 0;
+  if (award('ci-' + todayStr(), 30, 'Recorded a check-in', true)) pts += 30;
+  MILESTONES.forEach(m => { if (r && addMonths(r.start, m) <= date && award(`ms:${rid}:${m}`, 100, `${m}-month milestone with ${rname(r)}`, true)) pts += 100; });
+  if (pts) msg += ' +' + pts + ' points';
+  msg += afterAward(); Data.save(); closeModal(); toast(msg); render();
+}
+function updateCompare() {
+  const a = $('#cmpA'), b = $('#cmpB'), box = $('#cmp'); if (!a || !box) return;
+  const find = id => S.data.checkins.find(c => c.id === id);
+  const A = find(a.value), B = find(b.value);
+  box.innerHTML = [[A, 'Earlier'], [B, 'Later']].map(([c, l]) => `<figure>${photoImg(c.photo, l + ' photo', 'ph')}<figcaption>${l} · ${fmt(c.date)}</figcaption></figure>`).join('');
+  hydratePhotos(box);
+}
+
+/* ---------- guidance ---------- */
+const GUIDE = [
+  ['Setting realistic expectations', `<p>Marketing photos and testimonials show the best stories, not the typical ones. Your own results depend on many things, including genetics, age, health, stress, sleep and how closely you follow a routine.</p><ul><li>Judge a routine over months, not days.</li><li>Compare yourself with your own earlier photos, not with someone else’s.</li><li>Write down what you hope for before you start, so you can look back honestly.</li></ul>`],
+  ['Staying consistent', `<p>Consistency usually beats intensity. A routine you can keep doing is better than a perfect one you drop after two weeks.</p><ul><li>Start with one or two steps and add more later.</li><li>Attach each step to something you already do, like brushing your teeth.</li><li>If you miss a day, carry on the next day. One miss isn’t a failure.</li><li>Use a short check-in every few weeks to see the pattern.</li></ul>`],
+  ['Reading product instructions', `<p>The label is your best source for how to use a product. Check how much to use, how often, how long to leave it on and who should avoid it.</p><ul><li>Look at the ingredient list if you have known allergies or sensitive skin.</li><li>Do a small patch test on a new skin or scalp product, as the label suggests.</li><li>Don’t combine many new products at once. Introduce one at a time so you can tell what suits you.</li><li>If the label tells you to speak to a doctor first, do that.</li></ul>`],
+  ['Why experiences vary', `<p>Two people can use the same product the same way and have different experiences. Hair, skin, hormones, diet, stress, medication and underlying health all play a part. Photos are also affected by light, angle, hair length and wet or dry hair.</p><p>That’s why Progress Matters asks you to record how you feel and what you notice, rather than telling you what “should” be happening.</p>`],
+  ['Managing disappointment', `<p>It’s normal to feel let down if things don’t change as quickly as you hoped. That feeling doesn’t mean you did something wrong.</p><ul><li>Look back at your notes. Sometimes small changes are easy to miss day to day.</li><li>Check whether you were able to follow the routine as intended.</li><li>Talk to a friend or someone you trust about how you’re feeling.</li><li>It’s fine to stop or change a routine that isn’t working for you.</li></ul>`],
+  ['When to seek professional advice', `<p>This app can’t diagnose anything or promise results. Please talk to a doctor or dermatologist if you notice:</p><ul><li>Sudden or patchy hair loss, or a big increase in shedding.</li><li>Pain, burning, sores, swelling or a rash on your scalp or skin.</li><li>Skin changes such as a mole that changes, or a spot that doesn’t heal.</li><li>A reaction to a product, such as redness, itching or swelling. Stop using it and seek advice.</li><li>Worries about your health, or distress about your appearance that affects daily life.</li></ul><p>A professional can look at your situation properly, which no app can do.</p>`]
+];
+V['guidance'] = () => `<main class="page"><div class="eyebrow">Guidance Centre</div><h1 class="t">Honest, friendly grooming guidance.</h1>
+  <p class="lead">General information to help you build realistic expectations. It isn’t medical advice and doesn’t promise any result.</p>
+  ${S.user && S.data.profile ? `<div class="sec"><h2 class="t">Recommended for you</h2>${guideConcerns(concernKeys(S.data.profile.concerns))}<p class="small muted" style="margin:6px 0 14px">Your journey follows each Man Matters product you track, so check in about every four weeks, take photos in the same light, and note how consistently you used it.</p>${recoBlock(S.data.profile.concerns, 'track', S.data.profile)}</div>` : `<div class="sec">${empty('Get product recommendations', 'Tell us what you’d like help with and we’ll match you with products from the Man Matters catalog.', '<a class="btn sm" href="#/start">Add my details</a>')}</div>`}
+  <div class="sec"><h2 class="t">Good to know</h2>${GUIDE.map((g, i) => `<details class="acc" ${i === 0 ? 'open' : ''}><summary>${g[0]}</summary><div class="body">${g[1]}</div></details>`).join('')}</div></main>`;
+
+/* ---------- points ---------- */
+V['points'] = () => {
+  const d = S.data, bal = balance(), log = [...d.points].sort((a, b) => b.ts - a.ts).slice(0, 25), s = streak();
+  return `<main class="page"><div class="eyebrow">Mustache Points</div><h1 class="t">Small steps, rewarded.</h1>
+  <div class="stats sec"><div class="panel"><div class="stat" style="color:var(--orange)">${bal}</div><span>points balance</span></div><div class="panel"><div class="stat">${s}</div><span>day activity streak</span></div>
+  <div class="panel"><div class="stat">${BADGES.filter(b => b.test(d)).length}/${BADGES.length}</div><span>badges earned</span></div></div>
+  <div class="sec"><h2 class="t">How to earn</h2><div class="panel small"><div class="item"><span>Complete your details</span><b>+20</b></div><div class="item"><span>Record a check-in (once a day)</span><b>+30</b></div><div class="item"><span>Start tracking a Man Matters product (once a day)</span><b>+10</b></div>
+  <div class="item"><span>Check in after reaching a monthly milestone with a product</span><b>+100</b></div><div class="item"><span>3-day and 7-day activity streaks (one-time bonuses)</span><b>+25 / +75</b></div></div></div>
+  <div class="sec"><h2 class="t">Badges</h2><div class="badges">${BADGES.map(b => { const on = b.test(d); return `<div class="badge ${on ? '' : 'locked'}"><div class="ic" aria-hidden="true">${b.icon}</div><b>${b.name}</b><span>${on ? 'Earned' : b.desc}</span></div>`; }).join('')}</div></div>
+  <div class="sec"><h2 class="t">Redeem</h2><div class="note warn" style="margin-bottom:12px"><b>Sample rewards only.</b> No real coupons or discounts are connected yet. These show how redemption will work.</div>
+  <div class="panel">${REWARDS.map(r => `<div class="item"><div><h4>${r.name}</h4><span class="small muted">${r.cost} points</span></div><button class="btn sm" data-act="redeem" data-id="${r.id}" ${bal < r.cost ? 'disabled' : ''}>Redeem sample</button></div>`).join('')}</div>
+  ${d.redeemed.length ? `<p class="small muted" style="margin-top:10px">Redeemed so far: ${d.redeemed.map(r => esc(r.name.replace('Sample reward: ', '')) + ' (' + esc(r.code) + ')').join(', ')}</p>` : ''}</div>
+  <div class="sec"><h2 class="t">Rewards history</h2><div class="panel">${log.length ? log.map(p => `<div class="item"><div><b>${esc(p.label)}</b><div class="small muted">${new Date(p.ts).toLocaleDateString(undefined, {day:'numeric', month:'short'})}</div></div><b style="color:${p.pts < 0 ? 'var(--grey)' : 'var(--orange-d)'}">${p.pts > 0 ? '+' : ''}${p.pts}</b></div>`).join('') : empty('No points yet', 'Record a check-in or add a routine to earn your first points.')}</div></div></main>`;
+};
+
+/* ---------- profile ---------- */
+V['profile'] = () => {
+  const d = S.data, p = d.profile || {};
+  const photos = d.checkins.filter(c => c.photo).sort((a, b) => b.date.localeCompare(a.date));
+  return `<main class="page"><div class="eyebrow">Profile</div><h1 class="t">Your details, your control.</h1>
+  <div class="sec panel"><h2 class="t" style="margin-bottom:6px">Personal information</h2><form data-form="profile" novalidate>
+    <label class="f" for="pn">First name</label><input class="in" id="pn" maxlength="40" value="${esc(p.name)}">
+    <label class="f">Age range</label>${chipGroup('age', AGES, p.age)}
+    <label class="f">Grooming focus</label>${chipGroup('concerns', CONCERNS, p.concerns || [], true)}
+    <label class="f">Daily grooming time</label>${chipGroup('time', TIMES, p.time)}
+    <label class="f">Main goal</label>${chipGroup('goal', GOALS, p.goal)}
+    <div class="err" role="alert"></div><button class="btn" style="margin-top:18px">Save changes</button></form></div>
+  <div class="sec panel"><div class="row sp"><h2 class="t">Reminders</h2><button class="btn sm" data-act="rem-add">Add reminder</button></div>
+    <p class="small muted" style="margin:6px 0 10px">Reminders appear on your dashboard. This app doesn’t send emails or push notifications.</p>
+    ${d.reminders.length ? d.reminders.map(r => `<div class="item"><div><h4>${esc(r.label)}</h4><span class="small muted">${esc(r.day)} at ${esc(r.time)}</span></div><button class="btn sm sec2" data-act="rem-del" data-id="${r.id}">Delete</button></div>`).join('') : empty('No reminders', 'Add one to nudge yourself towards a check-in or routine.')}</div>
+  <div class="sec panel"><h2 class="t">Progress photographs</h2>${photos.length ? `<div class="gal" style="margin-top:12px">${photos.map(c => `<div>${photoImg(c.photo, 'Photo from ' + fmt(c.date))}<div class="small muted" style="margin:6px 0">${fmt(c.date)}${(() => { const r = d.routines.find(x => x.id === c.routineId); return r ? ' · ' + esc(rname(r)) : ''; })()}</div><button class="link" data-act="ph-del" data-id="${c.id}">Delete photo</button></div>`).join('')}</div>` : empty('No photos', 'Photos you add to check-ins will be managed here.')}</div>
+  <div class="sec panel"><h2 class="t">Your stored information</h2><p class="small muted" style="margin:6px 0 12px">Account email: ${esc(S.user.email)}. You have ${d.routines.length} routine(s), ${d.checkins.length} check-in(s) and ${d.points.length} points entries stored.</p>
+    <div class="row"><button class="btn sm sec2" data-act="export">Download my data</button><button class="btn sm sec2" data-act="view-data">View my data</button></div></div>
+  <div class="sec panel" style="border-color:#e2b1ad"><h2 class="t">Delete account</h2><p class="small muted" style="margin:6px 0 14px">This permanently deletes your account, details, routines, check-ins and photographs. It can’t be undone.</p><button class="btn sm danger" data-act="acct-del">Delete my account and data</button></div></main>`;
+};
+function reminderForm() {
+  modal(`<h2 class="t">Add a reminder</h2><form data-form="reminder" novalidate><label class="f" for="rl">What for?</label><input class="in" id="rl" maxlength="60" placeholder="e.g. Monthly check-in">
+  <label class="f" for="rd">Day</label><select class="in" id="rd">${opts(['Every day', ...DAYS], 'Every day')}</select>
+  <label class="f" for="rtm">Time</label><input class="in" id="rtm" type="time" value="09:00"><div class="err" role="alert"></div>
+  <div class="row" style="margin-top:18px"><button class="btn">Save</button><button type="button" class="btn sec2" data-act="close">Cancel</button></div></form>`);
+}
+
+/* ---------- static pages ---------- */
+V['about'] = () => `<main class="page"><div class="eyebrow">About Us</div><h1 class="t">Progress is personal.</h1>
+  <p class="lead">Progress Matters is a men’s grooming companion that helps you build a routine, record your own journey and keep your expectations realistic.</p>
+  <div class="sec grid2"><div class="panel"><h2 class="t">Why it exists</h2><p style="margin-top:8px">Before-and-after photos and glowing testimonials can set expectations that real life doesn’t always match. That gap can be discouraging. We’d rather help you notice your own progress, at your own pace.</p></div>
+  <div class="panel"><h2 class="t">What we focus on</h2><p style="margin-top:8px">Realistic expectations, consistency and your personal observations. Haircare comes first, with skincare, beard care and general grooming alongside.</p></div>
+  <div class="panel"><h2 class="t">Transparency</h2><p style="margin-top:8px">We don’t diagnose, promise results or push products. Check-ins are your own notes, not clinical measurements.</p></div>
+  <div class="panel"><h2 class="t">Privacy</h2><p style="margin-top:8px">Your information is yours. You can download it or delete it at any time. Read the <a href="#/privacy"><b>privacy page</b></a>.</p></div></div>
+  <div class="note" style="margin-top:24px">Progress Matters is an independent product concept with branding inspired by the Man Matters brand ecosystem. It is not an official Man Matters service and isn’t affiliated with or endorsed by Man Matters.</div></main>`;
+V['privacy'] = () => `<main class="page"><div class="eyebrow">Privacy</div><h1 class="t">What we keep, and where.</h1>
+  ${modeBanner()}
+  <div class="sec panel"><h2 class="t">What’s stored</h2><ul style="margin:10px 0 0 20px"><li>Your email and password (the password is handled by the sign-in system, never stored as plain text).</li><li>The details you give during onboarding.</li><li>Your routines, check-ins, reminders, points and optional progress photographs.</li></ul></div>
+  <div class="sec panel"><h2 class="t">Where it lives</h2><p style="margin-top:8px">${S.mode === 'supabase' ? 'Your data is stored in this app’s Supabase project. Row Level Security means each account can read and change only its own records, and photographs are held in a private storage bucket.' : 'In demo mode everything is stored in this browser on this device only, nothing is sent to a server. Clearing your browser data removes it.'}</p></div>
+  <div class="sec panel"><h2 class="t">Your choices</h2><p style="margin-top:8px">You can edit your information, manage or delete photographs, download your data, or delete your account and all associated data from the Profile page.</p></div>
+  <div class="sec panel"><h2 class="t">What we don’t do</h2><p style="margin-top:8px">We don’t sell your information, show adverts, or share your photographs. This app doesn’t use analytics or tracking.</p></div></main>`;
+V['404'] = () => `<main class="page">${empty('Page not found', 'That page doesn’t exist.', '<a class="btn sm" href="#/">Go home</a>')}</main>`;
+
+/* =====================================================================
+   RENDER + ROUTER
+   ===================================================================== */
+function render() {
+  const app = $('#app');
+  if (!S.ready) { app.innerHTML = '<div class="spin" role="status" aria-label="Loading"></div>'; return; }
+  let r = route();
+  if (r === 'home') r = '';
+  if (PROTECTED.has(r) && !S.user) { sessionStorage.setItem('pm_next', r); go('/login'); return; }
+  if (S.user && ['login', 'signup'].includes(r) && !S.recovery) { go(S.data.profile ? '/dashboard' : '/start'); return; }
+  if (S.user && PROTECTED.has(r) && !S.data.profile && r !== 'profile') { go('/start'); return; }
+  const view = V[r] || V['404'];
+  app.innerHTML = view();
+  renderHeader();
+  document.title = (r ? (NAV.find(n => n[0] === '/' + r) || [0, r[0].toUpperCase() + r.slice(1)])[1] + ' · ' : '') + 'Progress Matters';
+  hydratePhotos(app);
+  if (r === 'journey') { updateCompare(); if (S.openNew) { S.openNew = false; checkinForm(); } }
+  if (r === 'routine' && S.openNew) { S.openNew = false; routineForm(); }
+  if (r === '') { requestAnimationFrame(() => { const m = $('#logo'); if (m) m.classList.add('nod'); }); }
+}
+let lastRoute = null;
+window.addEventListener('hashchange', () => { closeModal(); if (route() !== lastRoute) window.scrollTo(0, 0); lastRoute = route(); render(); });
+
+/* ---------- events ---------- */
+document.addEventListener('click', async e => {
+  const chip = e.target.closest('.chip[data-val]');
+  if (chip && !chip.dataset.act) {
+    const grp = chip.parentElement, multi = grp.dataset.multi === '1';
+    if (multi) chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') !== 'true');
+    else { const was = chip.getAttribute('aria-pressed') === 'true'; grp.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false')); chip.setAttribute('aria-pressed', String(!was || grp.dataset.group === 'cons' ? true : false)); }
+    if (grp.dataset.group === 'concerns') { const w = $('#otherWrap'); if (w) w.hidden = ![...grp.querySelectorAll('[aria-pressed=true]')].some(c => c.dataset.val === 'Other'); }
+    return;
+  }
+  const a = e.target.closest('[data-act]'); if (!a) { const nl = e.target.closest('a[data-new]'); if (nl) S.openNew = true; return; }
+  const act = a.dataset.act, id = a.dataset.id, D = S.data;
+  switch (act) {
+    case 'menu': menu(true); break;
+    case 'menu-close': menu(false); break;
+    case 'close': closeModal(); break;
+    case 'start': { const l = $('#landing'); if (l) l.classList.add('leaving'); setTimeout(() => go(S.user && S.data.profile ? '/dashboard' : '/start'), 380); break; }
+    case 'logout': await Auth.logout(); menu(false); toast('You’re logged out.'); go('/'); break;
+    case 'ob-back': obCollect(); ob.step = Math.max(0, ob.step - 1); obRender(); break;
+    case 'ob-skip': ob.step = Math.min(OB_STEPS - 1, ob.step + 1); obRender(); break;
+    case 'ob-pick': { const i = ob.d.picks.indexOf(id); if (i >= 0) ob.d.picks.splice(i, 1); else ob.d.picks.push(id); const y = window.scrollY; render(); window.scrollTo(0, y); break; }
+    case 'rt-add': if (!S.user) { toast('Log in to track a product.'); go('/login'); break; } routineForm(); break;
+    case 'rt-pick': routineForm(null, id); break;
+    case 'rt-track': if (!S.user) { go('/signup'); break; } routineForm(null, id); break;
+    case 'cat-f': S.catF.cat = a.dataset.c; document.querySelectorAll('[data-act=cat-f]').forEach(c => c.setAttribute('aria-pressed', String(c === a))); $('#catList').innerHTML = pickerList(); break;
+    case 'j-sel': S.jid = id; render(); break;
+    case 'rt-edit': routineForm(D.routines.find(r => r.id === id)); break;
+    case 'rt-stop': D.routines.find(r => r.id === id).endDate = todayStr(); Data.save(); toast('Routine discontinued.'); render(); break;
+    case 'rt-resume': delete D.routines.find(r => r.id === id).endDate; Data.save(); toast('Routine resumed.'); render(); break;
+    case 'rt-del': if (confirm('Remove this routine permanently?')) { D.routines = D.routines.filter(r => r.id !== id); Data.save(); render(); } break;
+    case 'ci-add': checkinForm(); break;
+    case 'ci-del': if (confirm('Delete this check-in and its photo?')) { const c = D.checkins.find(c => c.id === id); await removePhoto(c.photo); D.checkins = D.checkins.filter(c => c.id !== id); Data.save(); render(); } break;
+    case 'ph-del': if (confirm('Delete this photo? The check-in notes stay.')) { const c = D.checkins.find(c => c.id === id); await removePhoto(c.photo); c.photo = ''; Data.save(); toast('Photo deleted.'); render(); } break;
+    case 'rem-add': reminderForm(); break;
+    case 'rem-del': D.reminders = D.reminders.filter(r => r.id !== id); Data.save(); render(); break;
+    case 'redeem': {
+      const r = REWARDS.find(x => x.id === id); if (balance() < r.cost) return;
+      const code = 'SAMPLE-' + uid().slice(0, 5).toUpperCase(); D.redeemed.push({name:r.name, code});
+      award('rd-' + uid(), -r.cost, 'Redeemed: ' + r.name, false); Data.save(); toast('Sample redeemed (' + code + '). No real reward is attached.'); render(); break; }
+    case 'export': { const b = new Blob([JSON.stringify({email:S.user.email, ...D}, null, 2)], {type:'application/json'}); const u = URL.createObjectURL(b); const l = document.createElement('a'); l.href = u; l.download = 'progress-matters-my-data.json'; l.click(); setTimeout(() => URL.revokeObjectURL(u), 2000); break; }
+    case 'view-data': modal(`<h2 class="t">My data</h2><pre style="white-space:pre-wrap;word-break:break-word;font-size:.78rem;margin:14px 0;max-height:50vh;overflow:auto;background:var(--white);padding:12px;border-radius:10px">${esc(JSON.stringify({email:S.user.email, ...D, checkins:D.checkins.map(c => ({...c, photo:c.photo ? '[photo]' : ''}))}, null, 2))}</pre><button class="btn" data-act="close">Close</button>`); break;
+    case 'acct-del': modal(`<h2 class="t">Delete your account?</h2><p style="margin:10px 0 18px">This permanently removes your account and all your data, including photos. Type <b>DELETE</b> to confirm.</p><input class="in" id="delConf" autocomplete="off"><div class="err" id="delErr" role="alert"></div><div class="row" style="margin-top:16px"><button class="btn danger" data-act="acct-del-go">Delete everything</button><button class="btn sec2" data-act="close">Cancel</button></div>`); break;
+    case 'acct-del-go': { if ($('#delConf').value.trim() !== 'DELETE') return $('#delErr').textContent = 'Please type DELETE to confirm.';
+      try { await Auth.deleteAccount(); closeModal(); toast('Your account and data were deleted.'); go('/'); } catch (er) { $('#delErr').textContent = 'Could not delete: ' + er.message; } break; }
+  }
+});
+document.addEventListener('change', e => { if (e.target.id === 'cmpA' || e.target.id === 'cmpB') updateCompare(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); menu(false); }
+});
+document.addEventListener('input', e => { if (e.target.id === 'catQ') { S.catF.q = e.target.value.trim(); $('#catList').innerHTML = pickerList(); } });
+document.addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target;
+  if (f.id === 'obForm') return obSubmit(false);
+  const k = f.dataset.form;
+  if (k === 'routine') return saveRoutine(f);
+  if (k === 'checkin') return saveCheckin(f);
+  if (k === 'reminder') {
+    const l = f.querySelector('#rl').value.trim(); if (!l) return f.querySelector('.err').textContent = 'Please say what the reminder is for.';
+    S.data.reminders.push({id:uid(), label:l, day:f.querySelector('#rd').value, time:f.querySelector('#rtm').value || '09:00'}); Data.save(); closeModal(); toast('Reminder added.'); return render();
+  }
+  if (k === 'profile') {
+    const err = f.querySelector('.err'), name = f.querySelector('#pn').value.trim(); if (!name) return err.textContent = 'Please enter your first name.';
+    const age = getChips(f, 'age')[0]; if (!age) return err.textContent = 'Please choose an age range.';
+    Object.assign(S.data.profile, {name, age, concerns:getChips(f, 'concerns'), time:getChips(f, 'time')[0] || '', goal:getChips(f, 'goal')[0] || ''});
+    delete S.data.profile.gender; Data.save(); toast('Profile saved.'); return render();
+  }
+  if (k) submitForm(f);
+});
+
+/* ---------- boot ---------- */
+(async function () {
+  render();
+  await Auth.init();
+  lastRoute = route();
+  if (S.recovery) go('/reset');
+  render();
+})();
+</script>
+</body>
+</html>
